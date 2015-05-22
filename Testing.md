@@ -58,3 +58,6 @@ This will bootstrap an environment, deploy a test charm, call some actions on th
 That's it.  You've just run your first juju CI test.
 That's really about it.
 
+### Creating a New CI Test
+
+Follow the example of assess_log_rotation.py, and don't forget unit tests!
