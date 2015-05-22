@@ -1,2 +1,5 @@
-Testing
-* [CI Tests](https://github.com/juju/juju/wiki/CITests)
+**Testing**
+* [CI Tests](https://github.com/juju/juju/wiki/ci-tests)
+
+**Development**
+* [Contributing](https://github.com/juju/juju/blob/master/CONTRIBUTING.md)
