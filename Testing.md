@@ -9,12 +9,10 @@ Juju has many Continuous Integration (CI) tests that run whenever new code is ch
 
 These instructions assume you're running on Ubuntu, they may be different on other platforms.
 
-First we need to make sure you have all the right tools.  The CI tests are python scripts that are hosted on launchpad, so we'll use bzr to check them out.
+First we need to get the code.  The CI tests are python scripts that are hosted on launchpad, so we'll use bzr to check them out.
 
 ```bash
-sudo apt-get install bzr python-setuptools
-easy_install pip
-pip install boto jenkins mock
+sudo apt-get install bzr
 ```
 
 Now we can get the CI tests:
@@ -25,7 +23,15 @@ cd juju-ci-tools
 bzr branch lp:juju-ci-tools/repository
 ```
 
+And once we have the code, we can run the Makefile to install all the deps you need to run the tests.
+
+```bash
+make install-deps
+```
+
 `juju-ci-tools` is where the actual tests live, the repository repo is a collection of charms used by some of the tests.
+
+
 
 ### The Scripts
 
