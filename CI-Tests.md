@@ -38,11 +38,9 @@ The scripts under juju-ci-tools are generally divided into three categories:
 
 ### Running Unit Tests
 
-The unit tests are written using python's unittest module.  To run the tests for a particular test file, simply run
+The unit tests are written using python's unittest module.  
 
-`python -m unittest <module_name>`
-
-For example, to run the unit tests in test_assess_recovery.py, run `python -m unittest test_assess_recovery`.
+To run all the tests, run `make test`.  To run the tests for a particular test file, run `python -m unittest <module_name>`.  For example, to run the unit tests in test_assess_recovery.py, run `python -m unittest test_assess_recovery`.
 
 ### Running CI Tests
 
@@ -62,3 +60,5 @@ That's really about it.
 ### Creating a New CI Test
 
 Follow the example of assess_log_rotation.py, and don't forget unit tests!
+
+Make sure everything passes `make lint`.  We suggest use autopep8 to make this process less painful (though it can't fix everything).
