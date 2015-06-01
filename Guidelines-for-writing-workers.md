@@ -2,7 +2,7 @@ If you're writing a worker -- and almost everything that juju does happens insid
 
   * If you really just want to run a dumb function on its own goroutine, use `worker.NewSimpleWorker`.
 
-  * If you just want to do something every <period>, use `worker.NewPeriodicWorker`.
+  * If you just want to do something every \<period\>, use `worker.NewPeriodicWorker`.
 
   * If you want to react to watcher events, you should probably use `worker.NewNotifyWorker or worker.NewStringsWorker`.
 
