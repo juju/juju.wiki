@@ -7,3 +7,4 @@
 **Development**
 * [Contributing](https://github.com/juju/juju/blob/master/CONTRIBUTING.md)
 * [Writing workers](https://github.com/juju/juju/wiki/Guidelines-for-writing-workers)
+* [KVM instance creation](https://github.com/juju/juju/wiki/KVM-instance-creation)
