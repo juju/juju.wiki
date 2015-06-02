@@ -10,7 +10,7 @@ References:
 
 Ideally we'd like to specify as *little as possible* in the template and have the generated libvirt xml (i.e. the created image) be identical to what uvt-kvm would have created for us without the template. The only change being that the image will have a network interface with the MAC address we specify.
 
-A "minimal" xml template, that "uvt-kvm" will use to create an instance functionally equivalent to our existing kvm instances, looks like this:
+A "minimal" xml template, that uvt-kvm will use to create an instance functionally equivalent to our existing kvm instances, looks like this (memory and architecture still to be specified to uvt-kvm as command line parameters as before):
 
     <domain type='kvm'>                                                         
       <name>new-machine</name>                                                  
