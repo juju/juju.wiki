@@ -4,9 +4,9 @@ In order to specify a MAC address for a KVM image we need to create a libvirt do
 
 References:
 
-http://manpages.ubuntu.com/manpages/trusty/man1/uvt-kvm.1.html
-https://libvirt.org/formatdomain.html#elementsNICS
-https://help.ubuntu.com/lts/serverguide/cloud-images-and-uvtool.html
+* http://manpages.ubuntu.com/manpages/trusty/man1/uvt-kvm.1.html
+* https://libvirt.org/formatdomain.html#elementsNICS
+* https://help.ubuntu.com/lts/serverguide/cloud-images-and-uvtool.html
 
 Ideally we'd like to specify as *little as possible* in the template and have the generated libvirt xml (i.e. the created image) be identical to what uvt-kvm would have created for us without the template. The only change being that the image will have a network interface with the MAC address we specify.
 
