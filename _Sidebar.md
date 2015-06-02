@@ -8,4 +8,4 @@
 * [Contributing](https://github.com/juju/juju/blob/master/CONTRIBUTING.md)
 * [Writing workers](https://github.com/juju/juju/wiki/Guidelines-for-writing-workers)
 * [KVM instance creation](https://github.com/juju/juju/wiki/KVM-instance-creation)
-* [Bug fixes and patching](https://github.com/juju/juju/wiki/juju,-bug-fixes,-and-patching)
+* [Bug fixes and patching](https://github.com/juju/juju/wiki/Bug-fixes-and-patching)
