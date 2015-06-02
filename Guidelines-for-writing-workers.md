@@ -30,7 +30,8 @@ If you're writing a worker -- and almost everything that juju does happens insid
 
 Let's imagine a worker that reads values from some channel and passes them into some function. Here follows an annotated implementation:
 
-    // valuePasser is not exported; export interfaces rather than concrete types wherever practical.
+    // valuePasser is not exported; export interfaces rather than concrete
+    // types wherever practical.
     type valuePasser struct {
 
         // You must have a tomb, or doom yourself to reimplementing it badly.
@@ -46,23 +47,26 @@ Let's imagine a worker that reads values from some channel and passes them into 
         handler func(int) error
     }
     
-    // NewValuePasser returns a worker.Worker that reads values from values and passes them to
-    // handler until values is closed or handler returns an error.
-    // The caller takes responsibility for stopping, and handling errors from, the returned worker.
+    // NewValuePasser returns a worker.Worker that reads values from values and
+    // passes them to handler until values is closed or handler returns an error.
+    // The caller takes responsibility for stopping, and handling errors from,
+    // the returned worker.
     func NewValuePasser(values <-chan int, handler func(int) error) worker.Worker {
         
         // This function should do three things:
         //  * Create and initialise the worker.
-        //    Note that the Tomb doesn't need initialisation; but it's generally good to fill
-        //    these other fields in at this stage, so as to keep the next step clean.   
+        //    Note that the Tomb doesn't need initialisation; but it's generally
+        //    good to fill these other fields in at this stage, so as to keep the
+        //    next step as clean as possible.   
         w := &valuePasser{
             values:  values,
             handler: handler,
         }
 
         //  * Run a boilerplate launcher func on its own goroutine.
-        //    It should generally look much like this; it's important that tomb.Done() be called
-        //    exactly once, and that tomb.Kill() be called at least once, *before* calling Done.
+        //    It should generally look much like this; it's important that you call
+        //    tomb.Done() exactly once, and that you call tomb.Kill() at least once,
+        //    *before* calling Done.
         //    Extra stuff in this func is sometimes justifiable but rarely tasteful.
         go func() {
             defer w.tomb.Done()
@@ -75,28 +79,38 @@ Let's imagine a worker that reads values from some channel and passes them into 
     
     // loop is where most of the interesting stuff happens. 
     func (w *valuePasser) loop() error {
+
+        // If you've got detailed setup to do; watchers to be started, resource
+        // cleanup to defer, etc, generally do it here. This is a very simple
+        // worker so it doesn't do anything special and goes straight into the
+        // standard select loop.
+
         for {
             select {
 
-            // This bit is mandatory. If you get the signal that you're meant to shut down, you
-            // return tomb.ErrDying to the launcher func; this will kill the tomb with that error,
-            // which (uniquely) does *not* overwrite a nil tomb error.
-            // You're thus free to call .tomb.Kill(someError) -- or .Kill(nil) -- elsewhere, and
-            // this case doesn't need to worry about why it was killed.
+            // This bit is mandatory. If you get the signal that you're meant to
+            // shut down, you return tomb.ErrDying to the launcher func; this will
+            // then kill the tomb with that error, which (uniquely) does *not*
+            // overwrite a nil tomb error.
+            // You're thus free to call .tomb.Kill(someError) -- or .Kill(nil) --
+            // elsewhere, and this case needn't to worry about why it's dying.
             case <-w.tomb.Dying():
                 return tomb.ErrDying
             
-            // Here's where you need to pay most of your attention, because it'll differ with each
-            // worker you write. The common features are that you will *usually* just return errors
-            // at the slightest provocation (retrying isn't your problem; someone else is responsible
-            // for restarting you; in general, *any* unknown error should be taken to indicate that we
-            // *do not know* whether the last operation succeeded or failed, and that we're fatally
-            // compromised).
+            // Here's where you need to pay most of your attention, because it'll
+            // differ with each worker you write. The common features are that you
+            // will *usually* just return errors at the slightest provocation
+            // (retrying isn't your problem; someone else is responsible for
+            // restarting you; and in general, *any* unknown error should be taken
+            // to indicate that we *do not know* whether the last operation succeeded
+            // or failed, and that we're fatally compromised).
+
             case value, ok := <- w.values:
                 if !ok {
                     return errors.New("values channel closed unexpectedly")
-                    // Of course, a closed input channel might be expected, and indicate that the task
-                    // is complete; in that case, return nil, which will stop the worker without error.
+                    // Of course, a closed input channel might be expected, and
+                    // indicate that the task is complete; in that case, you can
+                    // return nil, which will stop the worker without error.
                 }
                 if err := w.handler(value); err != nil {
                     return errors.Annotatef(err, "cannot handle %d", value)
