@@ -26,9 +26,7 @@ Scenario: You need to update a dependency hosted on Launchpad. This example uses
 
 ### Get revision ID and number to update dependencies.tsv
 
-* Get the revision number:
-..- `bzr revno`
-* Then get the revision id:
-..- `http://bazaar.launchpad.net/~juju/gomaasapi/trunk/revision/<revision number>`
+* Get the revision number: `bzr revno`
+* Then get the revision id: `http://bazaar.launchpad.net/~juju/gomaasapi/trunk/revision/<revision number>`
 
 Be sure to run godeps -u dependencies.tsv and dependenciesTest suite after you've updated the file.
