@@ -36,7 +36,7 @@ The scripts under juju-ci-tools are generally divided into three categories:
 * Unit tests of code in the CI tests and the helper scripts. These scripts have the prefix "test", i.e. test_assess_recovery.py. 
 * Helper scripts used by the CI tests.  These are generally any file without one of the aforementioned prefixes.
 
-### Running Unit Tests
+### Running Unit Tests (tests of the CI testing code)
 
 The unit tests are written using python's unittest module.  
 
