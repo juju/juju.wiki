@@ -50,7 +50,7 @@ If the test needs to deploy a test charm, you'll need to set the JUJU_REPOSITORY
 
 For example, to run the assess_log_rotation CI test using the local environment on your machine, the incantation would look like this:
 
-`~/juju-ci-tools$ JUJU_REPOSITORY=./repository ./assess_log_rotation.py $GOPATH/bin/ local ./logs`
+`~/juju-ci-tools$ JUJU_REPOSITORY=./repository ./assess_log_rotation.py machine $GOPATH/bin/ local ./logs`
 
 This will bootstrap an environment, deploy a test charm, call some actions on the charm, and then assess the results.
 
