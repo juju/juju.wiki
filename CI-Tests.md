@@ -48,7 +48,7 @@ The CI tests are just normal python files.  Their return value indicates success
 
 If the test needs to deploy a test charm, you'll need to set the JUJU_REPOSITORY environment variable to the path where you checked out lp:juju-ci-tools/repository.
 
-For example, to run the assess_log_rotation CI test using the local environment on your machine, the incantation would look like this:
+For example, to run the assess_log_rotation CI test using the local environment on your machine, the incantation would look like this (note that the './logs' directory must already exist):
 
 `~/juju-ci-tools$ JUJU_REPOSITORY=./repository ./assess_log_rotation.py machine $GOPATH/bin/ local ./logs`
 
