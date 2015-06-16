@@ -61,4 +61,4 @@ That's really about it.
 
 Follow the example of assess_log_rotation.py, and don't forget unit tests!
 
-Make sure everything passes `make lint`.  We suggest use autopep8 to make this process less painful (though it can't fix everything).
+Make sure everything passes `make lint` (sudo apt-get install python-flake8).  We suggest use autopep8 to make this process less painful (though it can't fix everything).
