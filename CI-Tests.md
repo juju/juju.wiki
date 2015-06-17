@@ -69,6 +69,8 @@ Please avoid creating diffs longer than 400 lines.  If you are writing a new tes
 
 If your tests require new charms, please write them in Python.
 
+More guidelines are here: https://docs.google.com/document/d/1dL3xdw_UwpH6GpXJIvlwqm9MZ8dY5yABKlfpFw2vLmA/edit
+
 If you have questions or need help, Aaron Bentley from Juju QA has volunteered as a contact person (aaron.bentley@canonical.com or abentley on IRC).
 
 ### Landing your code
