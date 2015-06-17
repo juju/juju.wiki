@@ -61,7 +61,9 @@ That's really about it.
 
 Follow the example of assess_log_rotation.py, and don't forget unit tests!
 
-Run `make lint` early and often.  (You may need to do `sudo apt-get install python-flake8`).  If you forget, you can run autopep8 to fix certain issues.  Code that's been hand-written to follow PEP8 is generally more readable than code which has been automatically reformatted after the fact, so it's preferable to just run make lint, fix the formatting, and you'll absorb the style rules that way.
+Run `make lint` early and often.  (You may need to do `sudo apt-get install python-flake8`).  If you forget, you can run autopep8 to fix certain issues.  Code that's been hand-written to follow PEP8 is generally more readable than code which has been automatically reformatted after the fact.  By running `make lint` often, you'll absorb the style and write nice PEP8-compliant code.
+
+Please avoid creating diffs longer than 400 lines.  If you are writing a new test, that may mean creating it as a series of branches.  You may find bzr-pipeline to be a useful tool for managing a series of branches.
 
 If your tests require new charms, please write them in Python.
 
@@ -78,4 +80,4 @@ Once the code has been approved, a member of Juju QA can land it.
 
 This will not happen automatically.  The Jenkins config must be updated.  Generally you can ask your reviewer to do this.
 
-Your test will probably be implemented as a non-voting test initially, until it clear that the test is reliable enough that its failure should curse a build.  If the QA team determines that the test is not reliable enough, you may find that they ask you to update it. 
+Your test will probably be implemented as a non-voting test initially, until it clear that the test is reliable enough that its failure should curse a build.  If the QA team determines that the test is not reliable enough, they may ask you to update it. 
