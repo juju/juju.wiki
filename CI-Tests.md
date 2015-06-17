@@ -61,4 +61,19 @@ That's really about it.
 
 Follow the example of assess_log_rotation.py, and don't forget unit tests!
 
-Make sure everything passes `make lint` (`sudo apt-get install python-flake8`).  We suggest you use autopep8 to make this process less painful (though it can't fix everything).
+Run `make lint` early and often.  (You may need to do `sudo apt-get install python-flake8`).  If you forget, you can run autopep8 to fix certain issues.  Code that's been hand-written to follow PEP8 is generally more readable than code which has been automatically reformatted after the fact, so it's preferable to just run make lint, fix the formatting, and you'll absorb the style rules that way.
+
+If you have questions or need help, Aaron Bentley from Juju QA has volunteered as a contact person (aaron.bentley@canonical.com or abentley on IRC).
+
+### Landing your code
+
+Push your code to Launchpad, create a merge proposal, and ask a member of Juju QA to review it.
+When you get their review, remember to check for inline comments.  When you have addressed all the review comments, push your code to Launchpad and add a comment to the merge proposal.
+
+Once the code has been approved, a member of Juju QA can land it.
+
+### Integrating your test into CI testing
+
+This will not happen automatically.  The Jenkins config must be updated.  Generally you can ask your reviewer to do this.
+
+Your test will probably be implemented as a non-voting test initially, until it clear that the test is reliable enough that its failure should curse a build.  If the QA team determines that the test is not reliable enough, you may find that they ask you to update it. 
