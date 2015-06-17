@@ -44,7 +44,7 @@ To run all the tests, run `make test`.  To run the tests for a particular test f
 
 ### Running CI Tests
 
-The CI tests are just normal python files.  Their return value indicates success or failure (0 for success, 1 for failure).  You can just run the file, and it'll tell you the arguments it expects.  In general, the tests will expect that you have a working juju binary and an environments.yaml file with usable environments.  Most of the scripts ask for the path to your local juju binary and the name of an environment in your environments.yaml.  The script will use these to bootstrap the indicated environment and run its tests.
+The CI tests are just normal python files.  Their return value indicates success or failure (0 for success, nonzero for failure).  You can just run the file, and it'll tell you the arguments it expects.  In general, the tests will expect that you have a working juju binary and an environments.yaml file with usable environments.  Most of the scripts ask for the path to your local juju binary and the name of an environment in your environments.yaml.  The script will use these to bootstrap the indicated environment and run its tests.
 
 If the test needs to deploy a test charm, you'll need to set the JUJU_REPOSITORY environment variable to the path where you checked out lp:juju-ci-tools/repository.
 
