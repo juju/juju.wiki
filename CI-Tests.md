@@ -63,6 +63,8 @@ Follow the example of assess_log_rotation.py, and don't forget unit tests!
 
 Run `make lint` early and often.  (You may need to do `sudo apt-get install python-flake8`).  If you forget, you can run autopep8 to fix certain issues.  Code that's been hand-written to follow PEP8 is generally more readable than code which has been automatically reformatted after the fact, so it's preferable to just run make lint, fix the formatting, and you'll absorb the style rules that way.
 
+If your tests require new charms, please write them in Python.
+
 If you have questions or need help, Aaron Bentley from Juju QA has volunteered as a contact person (aaron.bentley@canonical.com or abentley on IRC).
 
 ### Landing your code
