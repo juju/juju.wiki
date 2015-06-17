@@ -59,6 +59,8 @@ That's really about it.
 
 ### Creating a New CI Test
 
+If this is your first time, consider asking one of the QA team to pair-program on it with you.
+
 Follow the example of assess_log_rotation.py, and don't forget unit tests!
 
 Run `make lint` early and often.  (You may need to do `sudo apt-get install python-flake8`).  If you forget, you can run autopep8 to fix certain issues.  Code that's been hand-written to follow PEP8 is generally more readable than code which has been automatically reformatted after the fact.  By running `make lint` often, you'll absorb the style and write nice PEP8-compliant code.
