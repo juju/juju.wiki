@@ -63,7 +63,7 @@ If this is your first time, consider asking one of the QA team to pair-program o
 
 Follow the example of assess_log_rotation.py, and don't forget unit tests!
 
-Run `make lint` early and often.  (You may need to do `sudo apt-get install python-flake8`).  If you forget, you can run autopep8 to fix certain issues.  Code that's been hand-written to follow PEP8 is generally more readable than code which has been automatically reformatted after the fact.  By running `make lint` often, you'll absorb the style and write nice PEP8-compliant code.
+Run `make lint` early and often.  (You may need to do `sudo apt-get install python-flake8`).  If you forget, you can run autopep8 to fix certain issues. Please use `--ignore E24,E226,E123` with autopep8.  Code that's been hand-written to follow PEP8 is generally more readable than code which has been automatically reformatted after the fact.  By running `make lint` often, you'll absorb the style and write nice PEP8-compliant code.
 
 Please avoid creating diffs longer than 400 lines.  If you are writing a new test, that may mean creating it as a series of branches.  You may find bzr-pipeline to be a useful tool for managing a series of branches.
 
