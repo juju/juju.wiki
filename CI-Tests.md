@@ -69,9 +69,43 @@ Please avoid creating diffs longer than 400 lines.  If you are writing a new tes
 
 If your tests require new charms, please write them in Python.
 
-More guidelines are here: https://docs.google.com/document/d/1dL3xdw_UwpH6GpXJIvlwqm9MZ8dY5yABKlfpFw2vLmA/edit
-
 If you have questions or need help, Aaron Bentley from Juju QA has volunteered as a contact person (aaron.bentley@canonical.com or abentley on IRC).
+
+### Test Requirements
+("must" and "should" are used in the RFC2199 sense.)
+
+#### Compatibility
+Tests should be compatible with all versions of under development, including those that are in maintenance and only receiving bugfixes.
+
+#### Exit status
+Tests must exit with 0 on success, nonzero on failure.
+
+#### Juju binary
+Tests must accept a path to the juju binary under test.  A path including the binary name (e.g. `mydir/bin/juju`) is preferred, but a path using just the directory (e.g. `mydir/bin`) is acceptable.
+
+#### Environment name
+Tests that use an environment must accept an environment name to use, so that they can be run on different substrates by specifying different environments.
+
+#### Runtime environment name
+Tests that use an environment must permit a temporary runtime environment name to be supplied, so that multiple tests using the same substrate can be run at the same time.
+
+#### Test mode
+Tests must run juju with `test-mode: True` by default, so that they do not artificially inflate statistics.  This is handled automatically by `jujupy.temp_bootstrap_env`
+
+#### agent-url
+Tests should allow an agent url to be specified, so that person manually testing a Juju QA revision build does not need to update the `agent-url` in their config in order to use the testing streams.
+
+#### upload-tools
+Tests should allow `--upload-tools` to be specified, so that a person manually testing a Juju QA or personal build can do so without needing streams.
+
+#### series
+Tests whose results could vary by series should allow `default-series` to be specified.
+
+#### Environment variables
+Tests should depend only on standard JUJU environment variables such as `JUJU_HOME` and `JUJU_REPOSITORY`.  They should not depend on feature flags.  Instead, jujupy should supply the required feature flag, but only to versions that require it.
+
+#### Coding guidelines
+The Juju QA general coding guidelines are here: https://docs.google.com/document/d/1dL3xdw_UwpH6GpXJIvlwqm9MZ8dY5yABKlfpFw2vLmA/edit
 
 ### Landing your code
 
