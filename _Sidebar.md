@@ -10,3 +10,4 @@
 * [KVM instance creation](https://github.com/juju/juju/wiki/KVM-instance-creation)
 * [Bug fixes and patching](https://github.com/juju/juju/wiki/Bug-fixes-and-patching)
 * [Update Launchpad Dependency](https://github.com/juju/juju/wiki/Update-Launchpad-Dependency)
+* [Creating New Repos](https://github.com/juju/juju/wiki/Creating-New-Repos)
