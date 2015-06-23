@@ -8,7 +8,9 @@ Scenario: You need to update a dependency hosted on Launchpad. This example uses
 * `cd /path/to/your/branches/nameofbranch`
 
 ### Edit
-(make changes)
+If you made your changes to trunk before branching, you can pull those changes across like so:
+`bzr merge --uncommitted /trunk/branch/directory`. Once you are ready to propose:
+
 * `bzr commit -m"commit message"`
 * `bzr push lp:~<lp username>/gomaasapi/nameofbranch`
 * View your branch at `https://code.launchpad.net/~<lp username>/gomaasapi/nameofbranch`
