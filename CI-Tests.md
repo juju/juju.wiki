@@ -102,7 +102,7 @@ Tests should allow `--upload-tools` to be specified, so that a person manually t
 Tests whose results could vary by series should allow `default-series` to be specified.
 
 #### Environment variables
-Tests should depend only on standard JUJU environment variables such as `JUJU_HOME` and `JUJU_REPOSITORY`.  They should not depend on feature flags.  Instead, jujupy should supply the required feature flag, but only to versions that require it.
+Tests should depend only on standard JUJU environment variables such as `JUJU_HOME` and `JUJU_REPOSITORY`.  They should not depend on feature flags.  Feature flags should only be provided to the juju versions that require them.  Ideally, only operations that require feature flags should have them.  This means that test code should not supply feature flags.  The only code that should be aware of feature flags should be `jujupy.EnvJujuClient` and its subclasses.
 
 #### Coding guidelines
 The Juju QA general coding guidelines are here: https://docs.google.com/document/d/1dL3xdw_UwpH6GpXJIvlwqm9MZ8dY5yABKlfpFw2vLmA/edit
