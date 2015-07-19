@@ -7,6 +7,7 @@
 **Development**
 * [Contributing](https://github.com/juju/juju/blob/master/CONTRIBUTING.md)
 * [Writing workers](https://github.com/juju/juju/wiki/Guidelines-for-writing-workers)
+* [Mgo Txn Example] (https://github.com/juju/juju/wiki/mgo-txn-example)
 * [KVM instance creation](https://github.com/juju/juju/wiki/KVM-instance-creation)
 * [Bug fixes and patching](https://github.com/juju/juju/wiki/Bug-fixes-and-patching)
 * [Update Launchpad Dependency](https://github.com/juju/juju/wiki/Update-Launchpad-Dependency)
