@@ -21,3 +21,5 @@ But if you try to write this code without properly orienting yourself first you 
   * That previous point applies at every level of scale. If you're just dumping fields into documents as you would treat a stateful OO type, you're laying traps for yourself and others; the default approach should be to create new documents for data with *either* new write patterns *or* new read patterns.
 
   * It is also important to note that it *is* possible to build a reliable system on top of these primitives. But if you try to treat mgo/txn like postgres, it will cut you.
+
+There's some [more documentation here](https://github.com/juju/juju/blob/master/doc/hacking-state.txt) which should probably move to the wiki.
