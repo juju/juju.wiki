@@ -14,6 +14,8 @@ But if you try to write this code without properly orienting yourself first you 
 
   * Once mgo/txn has touched a document you MUST NOT modify it out-of-band. There is important state stored *in your document*; it may pertain to arbitrarily distant documents; and the guarantees provided by mgo/txn depend upon it
 
+  * Even via mgo/txn be *especially* careful of the "txn-revno" and "txn-queue" fields, which store the aforementioned state. There is sometimes justification for reading or asserting a txn-revno; and there is *very* occasionally justification for declaring a struct field that serializes as such; but if you do that you must be *certain* never to use that doc type with $set.
+
   * *Overlapping* transactions are (while admittedly necessary, and kinda the point of the whole endeavour) risky. Transactions that touch the same documents cannot execute in parallel; this is fine in the small, but trying to execute N overlapping transactions has a worst-case of *at least* O(N^2) time *and* space. (Worst-case per flusher is at least linear with the size of the set of transitively connected documents; flusher count is linear with transaction count.)
 
   * In particular, some parts of the model represent the user's desires (which we are trying to realise) and some parts represent aspects of reality (which we need to operate on or communicate back to the user). The write patterns for these kinds of information are very different; putting them in the same document is asking for O(N^2)-flavoured trouble (*and* is inconvenient for the watcher system, which can only operate at document granularity).
