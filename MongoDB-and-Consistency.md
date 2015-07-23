@@ -10,4 +10,8 @@ The `state` package (and some others) deals with persisting our model to MongoDB
 
 I hope it is clear that it is extremely important to read and understand the [documentation](http://godoc.org/labix.org/v2/mgo/txn) and [explanatory blog post](http://blog.labix.org/2012/08/22/multi-doc-transactions-for-mongodb). Most people are not familiar with this sort of model, and that's fine; and it can help to talk it through as you're coming up to speed, and fwereade will gladly help if/when you get lost. But if you try to write this code without properly orienting yourself first you *will* screw something up, and the consequences of small mistakes can be *catastrophic*.
 
+You should also be aware that *overlapping* transactions are (while admittedly necessary) extremely risky. Transactions that touch the same documents cannot execute in parallel; this is fine in the small, but trying to execute N overlapping transactions has a worst-case of *at least* O(N^2) time *and* space. (Worst-case per flusher is at least linear with the size of the set of transitively connected documents; flusher count is linear with transaction count.)
+
+In particular, some parts of the model represent the user's desires (which we are trying to realise) and some parts represent aspects of reality (which we need to operate on or communicate back to the user). The write patterns for these kinds of information are very different; putting them in the same document is asking for O(N^2)-flavoured trouble.
+
 It is also important to note that it *is* possible to build a reliable system on top of these primitives. But if you try to treat mgo/txn like postgres, it will cut you.
