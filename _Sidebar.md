@@ -14,3 +14,4 @@
 * [Update Launchpad Dependency](https://github.com/juju/juju/wiki/Update-Launchpad-Dependency)
 * [Creating New Repos](https://github.com/juju/juju/wiki/Creating-New-Repos)
 * [Blocking bugs process](https://github.com/juju/juju/wiki/Blocking-bugs)
+* [Scripts](https://github.com/juju/juju/wiki/Juju-scripts)
