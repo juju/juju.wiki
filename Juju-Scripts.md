@@ -4,3 +4,4 @@ Got a useful script to share? Post it below. Don't worry if it's 'hacky'. With l
 
 * https://github.com/jameinel/scripts
 * https://github.com/waigani/juju-scripts
+* https://github.com/mjs/juju-helpers
