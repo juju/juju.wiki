@@ -61,7 +61,7 @@ That's really about it.
 
 If this is your first time, consider asking one of the QA team to pair-program on it with you.
 
-Follow the example of assess_log_rotation.py, and don't forget unit tests!
+Start by making a copy of `template_assess.py.tmpl`, and don't forget unit tests!
 
 Run `make lint` early and often.  (You may need to do `sudo apt-get install python-flake8`).  If you forget, you can run autopep8 to fix certain issues. Please use `--ignore E24,E226,E123` with autopep8.  Code that's been hand-written to follow PEP8 is generally more readable than code which has been automatically reformatted after the fact.  By running `make lint` often, you'll absorb the style and write nice PEP8-compliant code.
 
@@ -72,6 +72,8 @@ If your tests require new charms, please write them in Python.
 If you have questions or need help, Aaron Bentley from Juju QA has volunteered as a contact person (aaron.bentley@canonical.com or abentley on IRC).
 
 ### Test Requirements
+By using `template_assess.py.templ` as a base, many of these requirements will be satisfied automatically.
+
 ("must" and "should" are used in the RFC2199 sense.)
 
 #### Compatibility
@@ -81,7 +83,7 @@ Tests should be compatible with all versions of under development, including tho
 Tests must exit with 0 on success, nonzero on failure.
 
 #### Juju binary
-Tests must accept a path to the juju binary under test.  A path including the binary name (e.g. `mydir/bin/juju`) is preferred, but a path using just the directory (e.g. `mydir/bin`) is acceptable.
+Tests must accept a path to the juju binary under test.  A path including the binary name (e.g. `mydir/bin/juju`) is expected.  Some tests may use a path to the directory, but this is deprecated.
 
 #### Environment name
 Tests that use an environment must accept an environment name to use, so that they can be run on different substrates by specifying different environments.
