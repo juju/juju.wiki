@@ -1,6 +1,8 @@
 ```bash
 #!/bin/bash
 
+# run this script from the root of a package.
+
 set -e
 go test -c $*
 PKG=$(basename $(pwd))
