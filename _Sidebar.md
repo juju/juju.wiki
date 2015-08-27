@@ -6,6 +6,7 @@
 
 **Development**
 * [Contributing](https://github.com/juju/juju/blob/master/CONTRIBUTING.md)
+* [Managing complexity](https://github.com/juju/juju/wiki/Managing-complexity)
 * [Writing workers](https://github.com/juju/juju/wiki/Guidelines-for-writing-workers)
 * [MongoDB and Consistency](https://github.com/juju/juju/wiki/MongoDB-and-Consistency)
   * [mgo/txn Example] (https://github.com/juju/juju/wiki/mgo-txn-example)
