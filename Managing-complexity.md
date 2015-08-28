@@ -420,6 +420,7 @@ Seriously. Here's a ludicrously incomplete list of things worth reading.
   * things by steve yegge (stevey's drunken blog rants)
   * http://c2.com/cgi/wiki
   * goedel, escher, bach
+  * [Rails Conf 2012 Keynote: Simplicity Matters by Rich Hickey](https://www.youtube.com/watch?v=rI8tNMsozo0)
 
 Some of them probably contradict each other. Both sides could be right at the
 same time. Some of the best advice, followed blindly, will lead you into
