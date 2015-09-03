@@ -83,7 +83,7 @@ Tests should be compatible with all versions of under development, including tho
 Tests must exit with 0 on success, nonzero on failure.
 
 #### Juju binary
-Tests must accept a path to the juju binary under test.  A path including the binary name (e.g. `mydir/bin/juju`) is expected.  Some tests may use a path to the directory, but this is deprecated.
+Tests must accept a path to the juju binary under test.  A path including the binary name (e.g. `mydir/bin/juju`) is expected.  (Some older tests use a path to the directory, but this is deprecated.)
 
 #### Environment name
 Tests that use an environment must accept an environment name to use, so that they can be run on different substrates by specifying different environments.
@@ -95,7 +95,7 @@ Tests that use an environment must permit a temporary runtime environment name t
 Tests must run juju with `test-mode: True` by default, so that they do not artificially inflate statistics.  This is handled automatically by `jujupy.temp_bootstrap_env`
 
 #### agent-url
-Tests should allow an agent url to be specified, so that person manually testing a Juju QA revision build does not need to update the `agent-url` in their config in order to use the testing streams.
+Tests should allow an agent url to be specified, so that a person manually testing a Juju QA revision build does not need to update the `agent-url` in their config in order to use the testing streams.
 
 #### upload-tools
 Tests should allow `--upload-tools` to be specified, so that a person manually testing a Juju QA or personal build can do so without needing streams.
