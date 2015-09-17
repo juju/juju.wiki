@@ -3,6 +3,8 @@ The following transaction is an exemplar of the principles outlined in docs/hack
 ```go
 func (e *Environment) Destroy() (err error) {
     defer errors.DeferredAnnotatef(&err, "failed to destroy environment")
+    // create a local variable so we can get a newer version in case we need to retry.
+    env := e
     buildTxn := func(attempt int) ([]txn.Op, error) {
 
         // On the first attempt, we assume memory state is recent
@@ -11,14 +13,14 @@ func (e *Environment) Destroy() (err error) {
             // ...but on subsequent attempts, we read fresh environ
             // state from the DB. Note that we do *not* refresh `e`
             // itself, as detailed in doc/hacking-state.txt
-            if e, err = e.st.Environment(); err != nil {
+            if env, err = env.st.Environment(); err != nil {
                 return nil, errors.Trace(err)
             }
         }
 
         // It's nice to keep the actual destruction logic separate
         // from the coordinating jiggery-pokery in this method.
-        ops, err := e.destroyOps()
+        ops, err := env.destroyOps()
         if err == errEnvironNotAlive {
             // Not a big deal in any way. This might be the second
             // attempt, following up from a failure-that-actually-
@@ -33,7 +35,7 @@ func (e *Environment) Destroy() (err error) {
 
         return ops, nil
     }
-    return e.st.run(buildTxn)
+    return env.st.run(buildTxn)
 }
 
 // errEnvironNotAlive is a signal emitted from destroyOps to indicate
