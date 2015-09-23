@@ -71,7 +71,7 @@ Destroying an environment is just a matter of destroying any resources created i
 
 ### Instance creation and destruction
 
-Easily the most involved part of a provider is how dealing with how machine instances are created. There are many facets to this, including:
+Easily the most involved part of a provider is dealing with how machine instances are created. There are many facets to this, including:
 
  - constraint validation and matching
  - OS image selection
