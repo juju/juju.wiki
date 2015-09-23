@@ -106,7 +106,7 @@ Destroying instances is achieved via the `Environ.StopInstances` method. Note th
 
 A provider must be able to identify machine instances that it has created for an environment (`Environ.Instances` and `Environ.AllInstances`), and it must be able to identify just the machines that are Juju servers (`Environ.StateServerInstances`). In either case, the provider will yield provider-specific implementations of the `instance.Instance` interface.
 
-Implementations of `instance.Instance` are typically immutable snapshots with accessors for reporting reporting the cloud-provider specific ID (`Instance.Id`), the cloud-provider specific machine status (`Instance.Status`), and the machine's current set of addresses (`Instance.Addresses`). In addition to these, `Instance` implementations must provide the `OpenPorts`, `ClosePorts`, and `Ports` methods in order to support the "instance" firewall mode, which is described in the Firewalling section below.
+Implementations of `instance.Instance` are typically immutable snapshots with accessors for reporting the cloud-provider specific ID (`Instance.Id`), the cloud-provider specific machine status (`Instance.Status`), and the machine's current set of addresses (`Instance.Addresses`). In addition to these, `Instance` implementations must provide the `OpenPorts`, `ClosePorts`, and `Ports` methods in order to support the "instance" firewall mode, which is described in the Firewalling section below.
 
 ### Firewalling
 
