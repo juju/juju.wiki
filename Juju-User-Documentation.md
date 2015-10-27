@@ -1,7 +1,7 @@
 # User Documentation
  " An undocumented feature is not a feature "
 
-# How to get documentation for your features into docs
+## How to get documentation for your features into docs
 It is useful for users to know features exist, and how to use them. Discovering
 functionality by exploring the help topics is not really ideal. In order to get 
 better, relevant documentation for users, the docs team needs to know that the
@@ -9,7 +9,7 @@ feature actually exists, and how it is supposed to work. The best way to make
 this happen is for *you* to let them know what is happening, and hopefully
 provide some useful notes on it.
 
-# What *is* user documentation?
+## What *is* user documentation?
 At a minimum, we should strive to give users accurate information on what Juju
 can do, and how commands etc. are expected to work. This would include a 
 brief summary of what the feature is expected to do and why it may be useful,
@@ -21,7 +21,7 @@ repository on github:
 For an example, see the current storage docs:
 https://jujucharms.com/docs/devel/wip-storage
 
-# Where do I put user documentation?
+## Where do I put user documentation?
 Depending on what is being documented, the ultimate resting place for the 
 information may be in several different places in the current documentation, but
 *YOU DO NOT NEED TO WORRY ABOUT THAT*. 
@@ -42,7 +42,7 @@ will add it to the navigation, and at such a point as the feature is live, they
 will make sure the information gets on the relevant pages of stable
 documentation.
 
-# When should I write user docs?
+## When should I write user docs?
 The earlier the better. It is actually a useful exercise in assessing your
 changes to the code - if you have to explain something (properly), you need to 
 understand it, and understanding it better usually means you can make it work
@@ -53,7 +53,7 @@ how to use it? You can always go back to the docs and make changes - in fact,
 we encourage that.
 
 
-# What if I can't write?
+## What if I can't write?
 Writing good documentation is a skill, and not one which everyone is expected to
 have. It doesn't matter if:
 
