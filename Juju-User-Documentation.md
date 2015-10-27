@@ -1,5 +1,4 @@
-# User Documentation
- " An undocumented feature is not a feature "
+" An undocumented feature is not a feature "
 
 ## How to get documentation for your features into docs
 It is useful for users to know features exist, and how to use them. Discovering
