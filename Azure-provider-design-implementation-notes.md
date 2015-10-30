@@ -20,9 +20,31 @@ Each environment is also given its own network security group, which manages fir
 
 Each machine is created with a single NIC, attached to the internal subnet. Each NIC also has a public IP assigned. We may want to only assign public IPs to controllers by default, and defer assignment of public IPs to machines until they are exposed (and then delete when all ports are unexposed).
 
+Storage
+-------
+
+Each controller resource group contains a storage account in which virtual machine images are stored. We may change this to be one per environment resource group. Storage accounts default to using the "Standard LRS" (Locally Redundant Storage) account type, but this is configurable.
+
+We do not yet have a storage provider for ARM, but this will be added soon. The storage provider will initially just support volumes. In the future, we will look at adding support for Azure File Storage, which would enable shared filesystems.
+
 Availability Sets
 -----------------
 
 Each service deployed to an environment will create an "availability set" for that service. When a machine is created to host a unit of the service, the machine will join that availability set. Azure ensures that machines in an availability set are (a) not automatically rebooted at the same time (i.e. for infrastructure upgrades); and (b) allocated to redundant hardware, to avoid faults bringing down all service units simultaneously.
 
 Availability sets are similar to "availability zones" in AWS and elsewhere, but dissimilar enough that they do not fit into Juju's abstraction of zones. In particular, charms cannot query what "zone" they are in on Azure.
+
+Images
+------
+
+Azure Resource Manager uses a different system for selecting OS images than the classic stack, and the simplestreams data Canonical publishes is not relevant to ARM. However, Azure provides its own registry for images, which Juju will use.
+
+Images are published with four identifying attributes:
+ - Publisher (e.g. "Canonical")
+ - Offer (e.g. "UbuntuServer")
+ - SKU (e.g. "14.04.3-LTS")
+ - Version (e.g. "14.04.201510200", or "latest")
+
+Because SKUs do not map directly to series, we must list the SKUs for a publisher+offer, and then choose the best one. We only do this for Ubuntu for now. We have hard-coded the publisher/offer names for Ubuntu Server and Microsoft Windows Server 2012; CentOS should be trivial to do, once we have support for initialising CentOS machines in Azure.
+
+We currently query the image registry each time we create a machine, but this will be changed with the introduction of structured image metadata in state. We will change to having an Azure-specific data source that lists images in the registry; this will be periodically polled for updates, and fed into state. This data will then be presented to the machine provisioner, so it does not have to make the additional network query each time.
