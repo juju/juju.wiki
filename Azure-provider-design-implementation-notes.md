@@ -18,12 +18,12 @@ Each controller manages a single vnet for internal communications, managing the 
 
 Each environment is also given its own network security group, which manages firewalls for the environment. There are 100 network security groups in a subscription by default, so there is a default limit of 100 environments. This limit can be raised by contacting Microsoft Azure support.
 
-Each machine is created with a single NIC, attached to the internal subnet. Each NIC also has a public IP assigned. We may want to only assign public IPs to controllers by default, and defer assignment of public IPs to machines until they are exposed (and then delete when all ports are unexposed).
+Each machine is created with a single NIC, attached to the internal subnet. Each NIC also has a public IP assigned. We will probably want to only assign public IPs to controllers by default, and defer assignment of public IPs to machines until they are exposed (and then delete when all ports are unexposed), because public IP addresses are limited (60 public IPs per subscription by default). This should at least be made configurable.
 
 Storage
 -------
 
-Each controller resource group contains a storage account in which virtual machine images are stored. We may change this to be one per environment resource group. Storage accounts default to using the "Standard LRS" (Locally Redundant Storage) account type, but this is configurable.
+Each environment resource group contains a storage account in which virtual machine images are stored. Storage accounts default to using the "Standard LRS" (Locally Redundant Storage) account type, but this is configurable.
 
 We do not yet have a storage provider for ARM, but this will be added soon. The storage provider will initially just support volumes. In the future, we will look at adding support for Azure File Storage, which would enable shared filesystems.
 
