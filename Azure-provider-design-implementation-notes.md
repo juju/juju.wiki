@@ -25,7 +25,9 @@ Storage
 
 Each environment resource group contains a storage account in which virtual machine images are stored. Storage accounts default to using the "Standard LRS" (Locally Redundant Storage) account type, but this is configurable.
 
-We do not yet have a storage provider for ARM, but this will be added soon. The storage provider will initially just support volumes. In the future, we will look at adding support for Azure File Storage, which would enable shared filesystems.
+The Azure storage provider has support for volumes. In the future we may extend the storage provider to support Azure File Storage, which would enable shared file systems.
+
+The Azure volume source is dynamic, environment-scoped, and manages persistent volumes. Each Juju volume represents a VHD in the "datavhds" blob container of the environment's storage account. A volume attachment represents a "data disk".
 
 Availability Sets
 -----------------
