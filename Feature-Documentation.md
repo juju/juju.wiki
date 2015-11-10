@@ -63,11 +63,17 @@ Each element of the feature documentation is developed sequentially as we get or
 
 **ONE PAGE**
 
+The usefulness and the usability of a feature is especially explicit when considering its user-facing components. 
+
+For Juju core, user-facing components are either CLI or API calls. These calls need to be documented first and approved by Product Manager.
+
+When defining these interface calls, use the most ***common use case*** as a base and add more complex use cases iteratively. This will enable us to present the simple scenario and as well as cover all flags and options to cater for all known scenarios under consideration.
+
 ***Purpose***
 
+-    Establish user-facing interface - CLI, API  
 -    Get Product Manager approval
 -    Identify related Features
--    Establish user-facing interface - CLI, API  
 
  
 ***Audience***
