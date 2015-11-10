@@ -99,7 +99,7 @@ A User Story is a releasable planning item and is a token for conversation with 
 
 A User Story has a title and a content. Its title is usually a verb-noun combination whereas its content has information about ```WHO``` will get ```WHAT BENEFIT``` by ```HAVING``` or ```DOING WHAT```. 
 
-To remove ambiguity and minimise interpretation, stories should be laconic. Avoid prose as a plague! 
+To remove ambiguity and minimise interpretation, stories should be laconic. Avoid prose as much as you can! 
 
 ***Suggested Format*** 
 
