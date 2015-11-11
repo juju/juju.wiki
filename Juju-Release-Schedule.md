@@ -1,0 +1,1 @@
+![Release Support Lifecycle](https://github.com/cherylj/juju-release-tools/blob/master/images/juju-release.png)
