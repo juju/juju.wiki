@@ -12,5 +12,6 @@
 ## Upcoming Releases
 **Release** | **Anticipated Release Date**
 --- | --- 
+2.0 | 2016-04-21
 1.26 | 2016-01-12
 1.25.1 | TBD
