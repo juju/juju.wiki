@@ -1,10 +1,16 @@
 ![Release Support Lifecycle](https://github.com/cherylj/juju-release-tools/blob/master/images/juju-release.png)
 
 
-
+## Current Releases
 **Release** | **Release Date** | **Latest Version** | **EOL Date**
 --- | --- | --- | ---
 1.25 | 2015-10-23 | 1.25.0 | 2016-10-23
 1.24 | 2015-06-09 | 1.24.7 | 2016-06-19
 1.23 | 2015-04-15 | 1.23.3 | Not supported
 1.22 | 2015-03-12 | 1.22.8 | 2016-03-12
+
+## Upcoming Releases
+**Release** | **Anticipated Release Date**
+--- | --- 
+1.26 | 2016-01-12
+1.25.1 | TBD
