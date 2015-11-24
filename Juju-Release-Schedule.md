@@ -14,7 +14,7 @@
 --- | --- 
 2.0 | 2016-04-21
 1.26 | 2016-01-12
-1.25.1 | 2015-11-25
+[1.25.1](https://launchpad.net/juju-core/1.25/1.25.1) | 2015-11-25 (Currently in proposed)
 
 ## Development Releases
 * [1.26-alpha1](https://launchpad.net/juju-core/1.26/1.26-alpha1)
