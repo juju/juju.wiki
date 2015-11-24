@@ -4,6 +4,10 @@
 **Testing**
 * [CI Tests](https://github.com/juju/juju/wiki/ci-tests)
 
+**Releases**
+* [Release Schedule](https://github.com/juju/juju/wiki/Juju-Release-Schedule)
+* [Feature Requests](https://github.com/juju/juju/wiki/Feature-Requests)
+
 **Development**
 * [Contributing](https://github.com/juju/juju/blob/master/CONTRIBUTING.md)
 * [Managing complexity](https://github.com/juju/juju/wiki/Managing-complexity)
