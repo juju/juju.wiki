@@ -36,7 +36,9 @@ If any of the following conditions applies:
         package whatever
 
         // Backend exposes capabilities required by the whatever facade.
+        //
         // It's an example of a locally defined interface that's fine.
+        //
         // Like all good interfaces, it should be tightly focused on its
         // actual purpose and prefer not to include methods that won't be
         // used.
@@ -45,40 +47,58 @@ If any of the following conditions applies:
             // more..?
         }
 
-        // Config holds the dependencies and parameters needed for a whatever Facade.
+        // Config holds the dependencies and parameters needed for a
+        // whatever Facade.
         //
-        // Keep in mind that this is *completely specific to a class of client*: the
-        // internal `whatever` facade is intended for the exclusive use of the `whatever`
-        // worker; and all external facades are for the exclusive use of, uh, external
-        // users.
+        // Keep in mind that this is *completely specific to a class of
+        // client*: the internal `whatever` facade is intended for the
+        // exclusive use of the `whatever` worker; and all external facades
+        // are for the exclusive use of, uh, external users.
         //
-        // That is to say: there probably won't be much to configure apart from the
-        // direct dependencies. Anything else is part of the fundamental character of
-        // the facade in play, and shouldn't be tweakable.
+        // That is to say: there probably won't be much to configure apart
+        // from the direct dependencies. Anything else is part of the
+        // fundamental character of the facade in play, and should probably
+        // not be tweakable at all.
         type Config struct {
-            Auth    common.Authorizer
+
+            // Authorizer represents the authenticated entity that you're 
+            // responsible for granting or restricting access to. Possibly
+            // "Authorisee" would have been a better name? Wouldn't object
+            // if someone fixed it, I think it just came from the time when
+            // Fooer was the default name for everything.
+            Authorizer common.Authorizer
+
+            // Backend exposes something-doing capabilities blah blah.
             Backend Backend
-            // more..? many facades will want to access several distinct backend capabilities,
-            // consider carefully the granularity at which you expose them.
+
+            // more..? many facades will want to access several distinct
+            // backendy capabilities, consider carefully the granularity
+            // at which you expose them. It's not a bad thing to pass in
+            // the same object in several different fields, for example.
         }
 
-        // Validate returns an error if any part of the Config is unsuitable.
+        // Validate returns an error if any part of the Config is unfit for use.
         func (config Config) Validate() error {
 
-            // This bit is significant! This is the moment at which you get to choose who can
-            // use the facade at all. So a user-facing facade would want to AuthClient(), and
-            // return false; an environment-management job would want to AuthEnvironManager();
-            // or perhaps this is just for some worker that runs on all machine agents, in which
+            // This bit is significant! This is the moment at which you get to
+            // choose who can use the facade at all. So a user-facing facade
+            // would want to AuthClient(), and ErrPerm if false; an environment
+            // management job would want to AuthEnvironManager(); or perhaps this
+            // is just for some worker that runs on all machine agents, in which
             // case we do:
             if !config.Auth.AuthMachineAgent() {
                 return common.ErrPerm
             }
+            // ...and now, bingo, you know your methods will not be called without
+            // the certainty that you're dealing with an authenticated machine agent.
+            // Yay!
 
-            // May as well check these too, it's better than panicking if someone somewhere
+            // May as well check these too, it's better than panicking if someone
             // has messed up and passed us garbage.
             if config.Backend == nil {
                 return errors.NotValidf("nil Backend")
             }
+            return nil
         }
 
         // NewFacade creates a Facade according to the supplied configuration, or
