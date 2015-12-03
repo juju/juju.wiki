@@ -31,7 +31,7 @@ If any of the following conditions applies:
       * these might well be or want to be defined under `core`, if they're semi-mature
       * if it's a locally defined interface that's fine too
       * if it's defined somewhere else in the codebase, be suspicious: probably, either you're depending on unnecessary concretions, or that interface is defined in the wrong place.
-  * write a simple constructor for your facade, most likely using the [config-struct pattern](...), and making sure to include an `apiserver/common.Authorizer`:
+  * write a simple constructor for your facade, most likely using the [config-struct pattern](https://github.com/juju/juju/wiki/howto:-implement-effective-config-structs), and making sure to include an `apiserver/common.Authorizer`:
 
         package whatever
 
