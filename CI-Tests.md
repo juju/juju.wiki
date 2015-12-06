@@ -33,14 +33,14 @@ make install-deps
 The scripts under juju-ci-tools are generally divided into three categories: 
 
 * The CI tests themselves, that get run by jenkins and show pass/fail.  These scripts have the prefix "assess", i.e. assess_recovery.py.
-* Unit tests of code in the CI tests and the helper scripts. These scripts have the prefix "test", i.e. test_assess_recovery.py. 
+* Unit tests of code in the CI tests and the helper scripts. These scripts are in the 'tests' subdirectory and have the prefix "test", i.e. tests/test_assess_recovery.py. 
 * Helper scripts used by the CI tests.  These are generally any file without one of the aforementioned prefixes.
 
 ### Running Unit Tests (tests of the CI testing code)
 
 The unit tests are written using python's unittest module.  
 
-To run all the tests, run `make test`.  To run the tests for a particular test file, run `python -m unittest <module_name>`.  For example, to run the unit tests in test_assess_recovery.py, run `python -m unittest test_assess_recovery`.
+To run all the tests, run `make test`.  To run the tests for a particular test file, run `python -m unittest <module_name>`.  For example, to run the unit tests in test_assess_recovery.py, run `python -m unittest tests.test_assess_recovery`.
 
 ### Running CI Tests
 
