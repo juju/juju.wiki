@@ -29,7 +29,7 @@ If you're writing a worker -- and almost everything that juju does happens insid
 ## Example worker
 
 Let's imagine a worker that reads values from some channel and passes them into some function. Here follows an annotated implementation:
-
+```go
     // valuePasser is not exported; export interfaces rather than concrete
     // types wherever practical.
     type valuePasser struct {
@@ -128,3 +128,4 @@ Let's imagine a worker that reads values from some channel and passes them into 
     func (w *valuePasser) Wait() error {
         return w.tomb.Wait()
     }
+```
