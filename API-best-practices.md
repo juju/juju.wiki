@@ -201,37 +201,38 @@ Also, because you followed the advice not to import state, you can *actually tes
             common.RegisterStandardFacade(
 
                 //   * "Whatever" is the root name, and 1 is the version of the facade.
-                //   * new facades start at 1, to prevent pre-versioning clients from calling
-                //     them accidentally with implicit 0 versions
+                //   * new facades start at 1, to prevent pre-versioning clients from
+                //     calling them accidentally with implicit 0 versions
                 "Whatever", 1,
 
-                //   * yeah, there's a dependency on *state.State. That's one reason we should
-                //     get rid of the global registry; if we constructed and passed around more
-                //     tightly-scoped ones, we could keep the state dependency hidden away inside
-                //     the registry creation functions.
-                //   * you can ignore common.Resources for now, you mainly need it when exposing
-                //     watchers, because they live longer than the request (and hence longer than
-                //     the facade -- it's a place to put stuff that should live a long time, but
-                //     should also definitely be cleaned up if the connection is dropped).
-                //   * You can and should return the concrete facade type -- the anonymous func is
-                //     passed as interface{}, and there's no benefit to defining an interface that
-                //     your facade implements.
+                //   * yeah, there's a dependency on *state.State. That's one reason we
+                //     should get rid of the global registry; if we constructed and
+                //     passed around more tightly-scoped ones, we could keep the state
+                //     dependency hidden away inside the registry creation functions.
+                //   * you can ignore common.Resources for now, you mainly need it when
+                //     exposing watchers, because they live longer than the request (and
+                //     hence longer than the facade -- it's a place to put stuff that
+                //     should live a long time, but should also definitely be cleaned up
+                //     if the connection is dropped).
+                //   * You can and should return the concrete facade type -- the anonymous
+                //     func is passed as interface{}, and there's no benefit to defining
+                //     an interface that your facade implements.
                 func(st *state.State, _ *common.Resources, auth common.Authorizer) (*Facade, error) {
                     return NewFacade(Config{
 
-                        // Authorizer could be checked here, sure, but this bit is hard to test.
-                        // Best to keep it as simple as possible, and be sure that every client
-                        // hits the exact same validation path.
+                        // Authorizer could be checked here, sure, but this bit is hard
+                        // to test. Best to keep it as simple as possible, and be sure
+                        // that every client hits the exact same validation path.
                         Authorizer: auth,
 
-                        // Strongly consider implementing your required backend interface(s) inside
-                        // the state package: please avoid leaking the existing `state.*Whatever`
-                        // types into new facades. I'm not opposed to clean, isolated capability
-                        // implementations inside state: so long as they're properly tested, I'm
-                        // very happy with them. But if your implementation depends on the database
-                        // -- which it almost certainly does -- it's *very* hard to cleanly extract
-                        // to another package, and if you want to try you should be prepared to
-                        // rework it if it doesn't pass muster.
+                        // Strongly consider implementing your required backend interface(s)
+                        // inside the state package: please avoid leaking the existing
+                        // `state.*Whatever` types into new facades. I'm not opposed to clean,
+                        // isolated capability implementations inside state: so long as they're
+                        // properly tested, I'm very happy with them. But if your implementation
+                        // depends on the database -- which it almost certainly does -- it's
+                        // *very* hard to cleanly extract to another package, and if you want to
+                        // try you should be prepared to rework it if it doesn't pass muster.
                         Backend: st.WhateverBackend()
                     })
                 },
