@@ -6,3 +6,4 @@ Pre-checks before performing upgrades|Some common upgrade failure scenarios coul
 Support AWS price API | https://aws.amazon.com/blogs/aws/new-aws-price-list-api/ It would be nice if the EC2 provider supported this new API. We could show this in status, add it as a constraint type, etc. | | [1524823](https://bugs.launchpad.net/juju-core/+bug/1524823) |
 Export bundle without juju GUI | Export bundle without juju GUI | | [1287665](https://bugs.launchpad.net/juju-core/+bug/1287665) |
 Openstack storage config | Additional openstack storage configuration options could be: availability_zone, type, size.| James Beedy | [1536819](https://bugs.launchpad.net/juju-core/+bug/1536819)
+Add new AZs to existing environment | New availability zones could be added once an environment is bootstrapped, and there's currently no way to let Juju know about them| Landscape (andreas) | [1514616](https://bugs.launchpad.net/juju-core/+bug/1514616)
