@@ -10,9 +10,9 @@ The pprof profiling facility is very low level. It is not a general purpose prof
 
 ## History
 
-pprof started life as part of the [Google Perf Tools](http://goog-perftools.sourceforge.net/doc/cpu_profiler.html) toolkit. Around 2010 the Go runtime was enhanced to collect profiling data with the recording of that data left unspecified. Slightly later in 2010 a new package, `http/pprof` (later renamed to `net/http/pprof`) was added. `net/http/pprof` presents a simple http interface to request profiling data from a running Go program.
+pprof started life as part of the [Google Perf Tools](http://goog-perftools.sourceforge.net/doc/cpu_profiler.html) toolkit. Around 2010 the Go runtime was enhanced to collect profiling data with the recording of that data left unspecified. Slightly later in 2010 a new package, `http/pprof` (later renamed to `net/http/pprof`) was added. `net/http/pprof` presents a simple HTTP interface to request profiling data from a running Go program.
 
-The profiling support added to jujud is based on this http interface, modified to serve data over a local unix socket rather than tcp. Hopefully this explains the idiosyncratic user interface.
+The profiling support added to jujud is based on this HTTP interface, modified to serve data over a local unix socket rather than tcp. Hopefully this explains the idiosyncratic user interface.
 
 # Limitations
 
