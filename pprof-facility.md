@@ -22,3 +22,27 @@ This facility is only enabled for `jujud` binaries, what are commonly referred t
 
 # Prerequisites
 
+To access the pprof facility requires issuing HTTP requests over a local unix socket. This page uses `socat(1)`, which on the default cloud image is not installed by default. Please install `socat(1)` first.
+
+# Usage
+
+While running each `jujud` binary will create a unix socket in `/tmp` (this can be overridden by setting `$TMP` or `$TMPDIR` before starting the process). The name of the socket follow the form
+
+     /tmp/pprof.$PROCESSNAME.$PID
+
+Where `$PROCESSNAME` is almost always `jujud`, and `$PID` is self explanatory. 
+
+## Goroutine profile
+
+To obtain a list of the running goroutines inside a jujud process, use the following command, adjusting the socket path as necessary:
+
+    echo -e "GET /debug/pprof/goroutine?debug=1 HTTP/1.0\r\n" | socat unix-connect:/tmp/pprof.jujud.5276 STDIO
+
+## Heap profile
+
+To obtain a sample of the heap usage inside a jujud process, use the following command, adjusting the socket path as necessary:
+
+    echo -e "GET /debug/pprof/heap?debug=1 HTTP/1.0\r\n" | socat unix-connect:/tmp/pprof.jujud.5276 STDIO
+
+The heap profile reports statistics as of the most recently completed garbage collection; it elides more recent allocation to avoid skewing the profile away from live data and toward garbage. The most useful information in this profile is at the end.
+
