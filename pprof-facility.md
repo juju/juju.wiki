@@ -22,7 +22,7 @@ This facility is only enabled for `jujud` binaries, what are commonly referred t
 
 # Prerequisites
 
-To access the pprof facility requires issuing HTTP requests over a local unix socket. This page uses `socat(1)`, which on the default cloud image is not installed by default. Please install `socat(1)` first.
+To access the pprof facility requires issuing HTTP requests over a local unix socket. This page uses `socat(1)`, which on the default cloud image is not installed by default. Please `apt-get install socat` first.
 
 # Usage
 
