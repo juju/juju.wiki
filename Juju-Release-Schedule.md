@@ -13,7 +13,7 @@
 **Release** | **Anticipated Release Date**
 --- | --- 
 2.0 | 2016-04-21
-[1.25.4](https://launchpad.net/juju-core/1.25/1.25.4) | 2016-02-25
+[1.25.4](https://launchpad.net/juju-core/+milestone/1.25.4) | 2016-02-25
 
 ## Development Releases
 * [2.0-alpha2](https://launchpad.net/juju-core/trunk/2.0-alpha2)
