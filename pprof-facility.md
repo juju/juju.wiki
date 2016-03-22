@@ -46,3 +46,16 @@ To obtain a sample of the heap usage inside a jujud process, use the following c
 
 The heap profile reports statistics as of the most recently completed garbage collection; it elides more recent allocation to avoid skewing the profile away from live data and toward garbage. The most useful information in this profile is at the end.
 
+## Connect via web browser
+
+Instead of using SSH and the command line, it's possible to expose the pprof UNIX socket over a proxied HTTP connection, so you can connect to it with a web browser. Connect to the Juju machine and install `socat` as usual:
+
+```shell
+$ juju ssh 0
+machine-0$ sudo su
+machine-0$ apt-get install socat -y
+machine-0$ socat tcp-listen:6060,reuseaddr,fork "unix-connect:/tmp/pprof.jujud.$(pgrep jujud)"
+```
+Leave the last command and its terminal running.
+
+Then, assuming you can access the machine directly (not only via SSH), get its address from `juju status`, and open your browser with `http://machine-0-ip-address:6060/debug/pprof`. Follow the pprof package documentation - https://golang.org/pkg/net/http/pprof/ for more examples and details.
