@@ -59,3 +59,5 @@ machine-0$ socat tcp-listen:6060,reuseaddr,fork "unix-connect:/tmp/pprof.jujud.$
 Leave the last command and its terminal running.
 
 Then, assuming you can access the machine directly (not only via SSH), get its address from `juju status`, and open your browser with `http://machine-0-ip-address:6060/debug/pprof`. Follow the pprof package documentation - https://golang.org/pkg/net/http/pprof/ for more examples and details.
+
+**NOTE:** The same setup allows you to use `go tool pprof` with the same URL, giving you access to the interactive pprof shell with all of its nice commands. Example session: http://paste.ubuntu.com/15471571/
