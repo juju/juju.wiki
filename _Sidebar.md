@@ -8,6 +8,9 @@
 * [Feature Requests](https://github.com/juju/juju/wiki/Feature-Requests)
 * [Release Schedule](https://github.com/juju/juju/wiki/Juju-Release-Schedule)
 
+**Documentation**
+* [Feature Documentation](https://github.com/juju/juju/wiki/Feature-Documentation)
+
 **Development**
 * [Blocking bugs process](https://github.com/juju/juju/wiki/Blocking-bugs)
 * [Bug fixes and patching](https://github.com/juju/juju/wiki/Bug-fixes-and-patching)
