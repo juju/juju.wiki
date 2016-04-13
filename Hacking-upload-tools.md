@@ -1,6 +1,6 @@
 Bootstrapping with `--upload-tools` is incredibly useful for developers, because it means you get to push up a locally-built jujud with all your new features and debugging additions, etc.
 
-However, `--uploadtools` also changes the behavior of the server considerably, such as no longer talking to streams to get new tools for new machines, changing how upgrades are accepted, etc.  This is good when you're in production, but can be problematic when what you want to debug is how the code works *without* --`upload-tools`.  
+However, `--upload-tools` also changes the behavior of the server considerably, such as no longer talking to streams to get new tools for new machines, changing how upgrades are accepted, etc.  This is good when you're in production, but can be problematic when what you want to debug is how the code works *without* `--upload-tools`.  
 
 Note that hacking the effects of upload-tools may have unexpected effects.  It means your controller will be using a different jujud than other machines (which will use the binaries they download from streams).
 
