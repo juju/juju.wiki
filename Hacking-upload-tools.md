@@ -10,4 +10,4 @@ In order to disable the effects of using `--upload-tools`, you need to do three 
 
 2. Disable the auto-increment of the version.Build number on the tools we upload, which indicates a development build.  Comment out line ~144 of github.com/juju/juju/environs/bootstrap/tools.go (should look like `binary.Build++`).
 
-3. Disable storage of uploaded tools so that new machines will pull tools from streams.  Comment out the entire loop in github.com/juju/juju/apiserver/tools.go inside `func (h *toolsUploadHandler) handleUpload` at line ~262 that starts with `for _, v := range toolsVersions {`.
+3. Disable storage of uploaded tools so that new machines will pull tools from streams. (still working on this)
