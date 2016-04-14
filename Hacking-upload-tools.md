@@ -8,6 +8,7 @@ In order to disable the effects of using `--upload-tools`, you need to do three 
 
 1. Ensure the juju version is set to something that exists in the public streams.  Compare the version constant on line ~22 of github.com/juju/juju/version/version.go to the published tools versions available at https://streams.canonical.com/juju/tools/agent/.  If you are working off master, the version in this file is often a patch level above what is available in streams, so for example, if master is 2.0-beta4, you'd want to set this to 2.0-beta3, but again, check that it is available in streams.
 
-2. Disable the auto-increment of the version.Build number on the tools we upload, which indicates a development build.  Comment out line ~144 of github.com/juju/juju/environs/bootstrap/tools.go (should look like `binary.Build++`).
+2. Disable the auto-increment of the version.Build number on the tools we upload, which indicates a development build.  Comment out the `binary.Build++` line in github.com/juju/juju/environs/bootstrap/tools.go at line ~144.
 
-3. Disable storage of uploaded tools so that new machines will pull tools from streams. (still working on this)
+3. Disable storage of uploaded tools so that new machines will pull tools from streams.  In github.com/juju/juju/cmd/jujud/bootstrap.go, add a `return nil` before the loop that calls `toolstorage.Add` at line ~437.
+
