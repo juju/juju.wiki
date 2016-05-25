@@ -44,6 +44,7 @@
 ### Set milestones and tags
 * Not all bugs should be targeted to a milestone
     - All critical bugs should be targeted to the next milestone for the release
+        * Critical bugs should probably be added to the bug tracker board and brought to the leads' attention.
     - High bugs should be evaluated:
         * Stakeholder bugs are generally targeted to the next milestone
     - Generally, Medium and Low bugs are not targeted to a milestone
