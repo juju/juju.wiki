@@ -24,7 +24,7 @@
     - Unit logs
     - /var/log/syslog for database issues
 
-**If there's not enough information either in the problem description or insufficient logs are attached, asked for the missing information and mark the bug as "Incomplete" until the requested information is provided.**
+**If there's not enough information either in the problem description or insufficient logs are attached, ask for the missing information in the bug and mark the bug as "Incomplete" until the requested information is provided.**
 
 ### Set status and importance
 * Set the status from "New" to "Triaged" if it is a juju bug and it has enough information
