@@ -40,3 +40,14 @@
         * Bugs that have a clear, easy workaround
     - **Low** - Minor papercuts, "would be nice if juju..."
     - **Wishlist** - Clear requests for new functionality
+
+### Set milestones and tags
+* Not all bugs should be targeted to a milestone
+    - All critical bugs should be targeted to the next milestone for the release
+    - High bugs should be evaluated:
+        * Stakeholder bugs are generally targeted to the next milestone
+    - Generally, Medium and Low bugs are not targeted to a milestone
+* "juju-core" should be used as the series for bugs against the current development release (2.0 right now)
+* Use "Target to series" to also target to released versions (right now 1.25)
+* Tag as appropriate.
+    - Tags should be used to get a quick view of bugs of a certain class.  i.e. "usability" or "destroy-controller".
