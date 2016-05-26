@@ -106,7 +106,8 @@ This means, at a minimum:
     to exercise it*.
 
 ...but if you're creative you'll find other ways to make this mistake.
-Regardless, by forbidding internal access; not using globals; and not
+Regardless, by forbidding internal access; not using globals (*especially*
+not global func vars, they're at least as bad as any other global); and not
 privileging *either* the tests *or* the runtime clients, we can write a
 set of executable specifications for how a component will behave under
 various circumstances. This is the single most valuable thing you can
