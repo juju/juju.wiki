@@ -98,8 +98,8 @@ behavioural constraints. Behaviour behaviour behaviour. Behaviour.
 
 This means, at a minimum:
 
-  * do not write tests in package foo, write them in foo_test
-  * do not use the export_test.go mechanism at all
+  * do not write tests in `package foo`, write them in `package foo_test`
+  * do not use the `export_test.go` mechanism at all
   * do not come up with any other scheme for touching unexported bits
   * do not export something just to test it, unless you give clients the
     exact same degree of control that your tests have *and require them
@@ -180,7 +180,7 @@ need to consume a badly-written type.
 
 *Sometimes* you want to combine these tiny interfaces, when the
 capabilities are sufficiently bound to one another already -- see
-package io, for example -- but you should feel nervous and mildly guilty
+`package io`, for example -- but you should feel nervous and mildly guilty
 as you do so, and the more methods you end up with the worse you should
 feel.
 
@@ -231,14 +231,15 @@ In particular:
         your readers' expectations
       * excessively long names are bad; vague, unclear, or misleading
         names are much worse
-      * when choosing names, think about your clients. They don't need
-        to know how your func works -- they need to know *what it does*
+      * when choosing names, think about your clients
+          * they don't need to know how your func works -- they need to know *what it does*
+          * they don't need to know that field's implementation -- they need to know *what it's for*
       * receivers and loop index vars can still be very short, and
         everyone knows what `err` is
       * other vars? please just say what they are
 
   * avoid unnecessary nesting
-      * return/continue early on failure
+      * `return`/`continue` early on failure
       * use intermediate variables
       * do not nest more than two func definitions
       * extract internal funcs at the drop of a hat
@@ -246,7 +247,7 @@ In particular:
   * avoid unnecessary indirection
       * indirection in service of abstraction is the noblest form; but
         be sure you know the difference, and that you really *have*
-        abstracted something and not just made is less direct
+        abstracted something and not just made it less direct
       * callbacks are for frameworks, try not to write frameworks until
         the need is clear and present (i.e. when you are extracting an
         implicit framework that's proven its value and isn't amenable to
@@ -255,12 +256,13 @@ In particular:
       * DI *doesn't* mean you pass factories around -- making a type
         repsonsible for *creating* all its dependencies (as well as
         *using* them) violates SRP.
-          * DI code probably will use some factories, this is not the
-            same thing
+          * DI infrastructure code probably will use some factories, this
+            is not the same thing, leaking them unnecessarily is bad
 
   * avoid clever scoping tricks
       * named returns are ok for deferring error handling
       * avoid using them in other circumstances
+      * definitely don't ever do the magic naked return thing
       * don't shadow vars that mean something in the enclosing scope:
         maybe *you* will never screw up `=` vs `:=` but the rest of us
         aren't so smart.
@@ -316,14 +318,14 @@ watch out for different classes of leak.
 
 And you need to be aware that whatever code you're running is probably
 viewed as such a resource by some other component: you have a duty to
-clean yourself up promptly and gracefully when asked. Workers are easy
--- just pay attention to your internal Dying channel -- but free funcs
-that could block for any length of time should accept an Abort chan (and
+clean yourself up promptly and gracefully when asked. `Worker`s are easy
+-- just pay attention to your internal `Dying` channel -- but free funcs
+that could block for any length of time should accept an `Abort` chan (and
 return a special error indicating early exit).
 
 Don't be the resource leak :).
 
-See discussion of the worker.Worker interface below for a useful
+See discussion of the `worker.Worker` interface below for a useful
 perspective on this problem and a recipe for avoiding it.
 
 
@@ -347,9 +349,12 @@ It's a worker, so it has `Kill` and `Wait` methods; and it also exposes
 an `Environ` to clients that need one; but the sets of clients are
 non-overlapping. When you construct such a worker, you get a concrete
 type exposing both sets of capabilities, and thus become responsible for
-their discharge; so you put the type under management as a Worker alone,
-and hand on the Environ capability to whatever else needs it.
+their discharge; so you put the type under management as a `Worker` alone,
+and hand on the `Environ` capability to whatever else needs it.
 
+Similarly, the various worker implementations that start `Watcher`s will
+pass the `worker.Worker` responsibility into the `Catacomb`, leaving only
+the `Changes()` channel for the loop func to worry about.
 
 And if you *don't* hand on some responsibility/capability, and you don't
 leave a comment explaining why, there's local evidence to suggest that
@@ -487,7 +492,7 @@ in some new context and would *really* have appreciated an immediate
 you've picked a wildly inappropriate default.)
 
 Note that zero values are fine, encouraged even -- *so long as they are
-valid as such**. The go proverb is "make the zero value useful", and so
+valid as such*. The go proverb is "make the zero value useful", and so
 you should: but a zero value that's magically interpreted as a non-zero
 value is *not* a "useful zero value", it's just in-band signalling and
 comes with all the usual drawbacks. Know the difference.
@@ -617,7 +622,7 @@ is to say:
 
     func NewThingWorker() (worker.Worker, error)
 
-...*even if* ThingWorker only exposes Worker methods. This is because
+...*even if* `ThingWorker` only exposes `Worker` methods. This is because
 interfaces are designed to hide behaviour, but we don't want to hide
 behaviour from our creator -- *she* needs to know everything we can do,
 and she's responsible for packaging up those capabilities neatly and
@@ -826,7 +831,7 @@ the fields are themselves references. In fact, more generally:
 
 #### If You Export Fields, You're A Value Type
 
-If you have methods, accept pointer receivers. If you're returning the
+If you have methods, accept value receivers. If you're returning the
 type, return a value not a pointer. If you're accepting the type, accept
 a value not a pointer.
 
@@ -1025,7 +1030,7 @@ Etc etc. Yes: errors are for flow control. Everyone says not to use
 exceptions for flow control, conveniently forgetting that that's exactly
 what they do; the trouble is only that it's such an opaque mechanism to
 casual inspection that sane use of exceptions *requires* that you
-tightly proscribe how they're used (just like sane use of panic/recover,
+tightly proscribe how they're used (just like sane use of `panic`/`recover`,
 it would seem...).
 
 By putting the error-handling front and centre, Golang puts you in a
@@ -1087,8 +1092,8 @@ signal of transience.
 
 What you actually have to do is assume that *all* errors are transient
 until/unless you know otherwise: that is, your job is to detect and
-handle the *permanent* errors, the ones that stand no chance of being
-addressed without out-of-band intervention.
+handle or report the *permanent* errors, the ones that stand no chance
+of being addressed without out-of-band intervention.
 
 There will probably still be cases you miss, so it doesn't guarantee
 that your error handling will stand unchanged forever; but what it
@@ -1119,7 +1124,7 @@ the annoyance of extra traces pales into insignificance beside that of
 Imagine you're a user, and you try to do something, and you see
 something like this.
 
-    ERROR: cannot add unit riak/3: cannot assign "riak/3" to machine "7": machine 7 no longer alive: not found: machine 7: machine "7" not found.
+    ERROR: cannot add unit riak/3: cannot assign "riak/3" to machine "7": machine 7 no longer alive: not found: machine 7: machine not found.
 
 Horrible, innit? Inconsistent, stuttery, verbose... alarmingly familiar.
 We have a couple of ways to avoid this; one is to always test exact
@@ -1140,8 +1145,8 @@ need to insert context, and this is essentially the same "good error
 design" problem that humans don't really seem to have cracked yet.
 
 It does suffer badly, though, from needing the whole chain of error
-handling to be written in that style: i.e. the choice between Trace and
-Annotate is not verifiable by local inspection alone. The *important*
+handling to be written in that style: i.e. the choice between `Trace` and
+`Annotate` is not verifiable by local inspection alone. The *important*
 thing is that you *think* about the errors you're producing, and remain
 aware that eventually some poor user will see it and have to figure out
 what they need to do.
@@ -1150,18 +1155,18 @@ what they need to do.
 #### React To *Specific Causes*
 
 The `github.com/juju/errors` package is great at what it does, but it
-includes a few pre-made error types (NotFound, NotValid, AlreadyExists,
+includes a few pre-made error types (`NotFound`, `NotValid`, `AlreadyExists`,
 etc) that are potential traps. They're all fine to *use*, but you need
 to be aware that by choosing *such* a generic error you're effectively
 saying "nobody but a user can usefully react to this".
 
 Why's that? *Because* they're so general, and anyone can feel reasonably
 justified in creating them, heedless of the chaos they can cause if
-misinterpreted. If you're seeing a CodeNotFound out of the apiserver,
+misinterpreted. If you're seeing a `CodeNotFound` out of the apiserver,
 does that *necessarily* mean that the entity you were operating on was
 not found?  Or does it mean that some other associated entity was not
 found? Or even, why not, some useful intermediate layer lost track of
-some implementation detail and informed you via a NotFound? You don't
+some implementation detail and informed you via a `NotFound`? You don't
 know, and you can't know, what your future collaborators will do: your
 best bet, then, is to react only to the most precise errors you can.
 `errors.IsNotFound(err)` could mean anything; but if you see an
@@ -1174,12 +1179,12 @@ will. At least you've got a *chance* of spotting the latter.)
 
 Note also that the `errors.IsFoo` funcs are subtly misnamed: they're
 really `IsCausedByFoo`. This is nice and helpful *but* some packages
-declare their own IsFoo funcs, for their own errors, and *don't*
+declare their own `IsFoo` funcs, for their own errors, and *don't*
 necessarily check causes. Therefore, helpful as the errors package's
 default behaviour may be, don't rely on it -- it's a habit that will
 eventually steer you invisibly wrong. When handling errors, *always*
-extract the Cause and react to that; only if no special handling is
-appropriate should you fall back to returning a Trace of the original
+extract the `Cause` and react to that; only if no special handling is
+appropriate should you fall back to returning a `Trace` of the original
 error.
 
 
