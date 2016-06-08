@@ -79,7 +79,7 @@ real problem, it delivers actual value; but every spurious failure
 contributes to a drip-feed of negative value.
 
 (Oh, and spurious successes are a vast flood of negative value: they
-build up slowly and silently until someone suddenly notices you've been
+build up slowly and silently until someone notices you've been
 shipping a broken feature for 6 months, at which point you suddenly have
 to book all that negative value at once and scramble to stay afloat.)
 
@@ -209,7 +209,7 @@ those goals are only very rarely in opposition to clarity anyway.
 
 And people will be reading your code while trying to solve some bug, and
 they'll be in a hurry, and it will be easy for them to miss nuances in
-the code and make things worse instead of better. If you've written
+the code and end up making things worse instead of better. If you've written
 proper tests then they have at least some guardrails, but if your code
 doesn't do exactly what it looks like it does at first glance you've
 given them pit traps as well.
@@ -286,7 +286,7 @@ Channels excel at *transferring responsibility*: you should consider
 whatever you put in a channel to be *gone*, and whatever you received to
 be *yours*. If you want to be literal, yes, memory is being shared; but
 that can happen safely as a side-effect of the robust communication via
-channel. Focus on the getting the communication right and you get safe
+channel. Focus on getting the communication right, and you get safe
 memory-sharing for free.
 
 Locks etc embody the opposite approach -- two components each have
@@ -296,7 +296,8 @@ concerns, and it's *really* easy to screw up. Responsibility transfer via
 channel is still quite screwable, don't get me wrong, but it's much
 easier to detect mistakes locally: so ideally you *always* own *all* the
 data in scope, but *only* until you hand it on to someone else, and it's
-relatively easy to check that vars are zeroed after they're sent.
+relatively easy to check that invariant by inspection (for example, vars
+not zeroed after they're sent are suspect).
 
 Of course, *sometimes* you'll need to use one of the package sync
 constructs, but... probably not as a first resort, please. And talk to
@@ -339,7 +340,7 @@ cone", look it up, it's exactly the same idea.)
 
 When framed in these terms, it seems clear that the fewer capabilities
 we expose to a component, the easier it is to analyse that component,
-and hopefully that's good enough reason to narrow your interfaces as you
+and hopefully that's reason enough to narrow your interfaces as you
 go; but if you embrace the concept, you can take it one step further, by
 treating every *capability exposure* as a *responsibility transfer*.
 That is to say, you *only* supply a capability to a thing you *know* will
@@ -351,7 +352,8 @@ an `Environ` to clients that need one; but the sets of clients are
 non-overlapping. When you construct such a worker, you get a concrete
 type exposing both sets of capabilities, and thus become responsible for
 their discharge; so you put the type under management as a `Worker` alone,
-and hand on the `Environ` capability to whatever else needs it.
+and hand on the `Environ` capability to whatever else needs it (specifically,
+in this case, via its Manifold's Output func).
 
 Similarly, the various worker implementations that start `Watcher`s will
 pass the `worker.Worker` responsibility into the `Catacomb`, leaving only
@@ -460,8 +462,11 @@ significantly.
 One caveat: do not *casually* modify types that are used as config
 structs, and pay particular heed to the names-are-for-clients advice
 above. You may well have several different types that vary in only one
-or two fields; resist the temptation to consolidate so far that a type's
-validity depends upon context.
+or two fields: that certainly shouldn't result in consolidation to *one* 
+type *alone*, but it may help you to discover a single type that is widely
+used on its own, and occasionally alongside one or two other parameters.
+Resist the temptation to consolidate so far that a type's validity depends
+upon its context.
 
 
 ### Defaults Are A Trap
@@ -501,7 +506,10 @@ comes with all the usual drawbacks. Know the difference.
 (Sometimes you will create Foos over and over again in the same context,
 such that you only want to specify the important parameters at the point
 of use. It's fine to write a local `newFoo(params, subset)` func: just
-don't pollute the Foo implementation with your concerns.)
+don't pollute the Foo implementation with your concerns. Similarly, if
+you're really sure that you *can* supply useful defaults: expose them as
+a package func returning a pre-filled config, and make it the client's
+*explicit* choice to defer configuration elsewhere.)
 
 
 ### Process Boundaries Are Borders To Hell
@@ -820,10 +828,10 @@ internal state (hide fields, expose methods).
 
 By exporting fields, you're indicating that collaborators can usefully
 use this type. If you're going to do that, it's only polite to let them
-validate what they're planning to do before forcing them to do it -- if,
-say, some complex operation spec requires a heavyweight renderer to run
-it, it's just rude to force your client to create that renderer before
-telling them the job never had a chance in the first place.
+validate what they're planning to do without forcing them to *actually
+do it* -- if, say, some complex operation spec requires a heavyweight
+renderer to run it, it's just rude to force your client to create that
+renderer before telling them the job never had a chance in the first place.
 
 And give it a value receiver to signal that it's not going to change
 the instance; and make a point of not changing anything, even if some of
@@ -1026,7 +1034,7 @@ resumable algorithms.
 And, of course, it's in the variation that you see actual error
 *handling*. One particular error in this context implies inconsistent
 state: push that up a level for possible retry. Another means that we've
-already completed the task, push that up a level to let it skip ahead.
+already completed the task, continue to skip ahead to the next entry.
 Etc etc. Yes: errors are for flow control. Everyone says not to use
 exceptions for flow control, conveniently forgetting that that's exactly
 what they do; the trouble is only that it's such an opaque mechanism to
@@ -1132,8 +1140,8 @@ We have a couple of ways to avoid this; one is to always test exact
 error messages instead of hiding the gunk away behind `.*`s, but that
 only goes so far, because our tests are less and less full-stacky these
 days and many of the contributing components are not participating in
-the unit tests. It saves individual components from the ignominy, at
-least, and that counts for something.
+the unit tests. It can save individual components from the shame of
+contributing, at least, and that counts for something.
 
 The other option, which can feel terribly unnatural, but seems to have
 good results in practice, is to *staunchly* resist the temptation to
@@ -1145,7 +1153,7 @@ have to recognise the precise seams in your application where you *do*
 need to insert context, and this is essentially the same "good error
 design" problem that humans don't really seem to have cracked yet.
 
-It does suffer badly, though, from needing the whole chain of error
+It also suffers badly from needing the whole chain of error
 handling to be written in that style: i.e. the choice between `Trace` and
 `Annotate` is not verifiable by local inspection alone. The *important*
 thing is that you *think* about the errors you're producing, and remain
@@ -1291,8 +1299,8 @@ of those globals that we are slowly but surely migrating towards the
 edges...), but your tests *must* use a `*testing.Clock`; and use its
 `Alarms()` method to synchronise with the SUT (you'll get one event on
 that channel for every `Now()`, `NewTimer()`, and `Timer.Reset()` backed
-by the `*testing.Clock`)... and only `Advance()` the clock when you know
-it's waiting.
+by the `*testing.Clock`; you can use this to ensure you only `Advance()`
+the clock when you know it's waiting).
 
 (You will find loads of old code that *is* timing-dependent, and loads
 of bad tests that do terribad things like patch a global delay var to,
@@ -1320,7 +1328,7 @@ You will find yourself implementing a lot of workers, and that the Kill
 and Wait methods are the purest one-line boilerplate each:
 
     func (w *Worker) Kill() {
-        w.catacomb.Kill()
+        w.catacomb.Kill(nil)
     }
 
     func (w *Worker) Wait() error {
@@ -1827,13 +1835,13 @@ bit: when you get 100 machines and you want to know all of their life
 values and provisioning info, it is ludicrous to make 200 requests
 instead of 2.
 
-And because we already implememted a bulk `common.LifeGetter` you can
+And because we already implemented a bulk `common.LifeGetter` you can
 get that for free; and because you then implemented, say,
 `common/provisioning.Getter`, then the next person who needs to divest
 the provisioner of some of its too-many responsibilities will be able to
 reuse that part, easily, in its own Facade. (And she'll also thank you
 for having moved `common.LifeGetter` to `common/life.Getter`, which you
-did because you are a good and conscientous person, alongside whom we
+did because you are a good and conscientious person, alongside whom we
 are all proud to work.)
 
 
@@ -1847,7 +1855,7 @@ In particular, misunderstanding the nature of the cmd.Command interface
 will trip you up and lead to you badly undertesting your commands. They
 have *multiple responsibilities*: they are responsible both for
 *interpreting user intent*, by parsing arguments, and by *executing*
-that intent by comunicating with a controller and one or more of its
+that intent by communicating with a controller and one or more of its
 external facades.
 
 Both of these responsibilities are important, and conflating them makes
@@ -1873,7 +1881,7 @@ supplied with a cmd.Context; use it, and test how it's used. Also:
     machine-consumable results. don't mix them up.
   * if you write to stdout, make sure you implement a --format flag and
     accept both json and yaml. (don't write your own, see cmd.Output)
-  * positional args shoul generally not be optional: if something's
+  * positional args should generally not be optional: if something's
     optional, represent it as an option.
       * positional args *can* be optional, I suppose, but basically
 	*only* when we decide that the rest of the command is in a
