@@ -8,3 +8,4 @@ Export bundle without juju GUI | Export bundle without juju GUI | | [1287665](ht
 Openstack storage config | Additional openstack storage configuration options could be: availability_zone, type, size.| James Beedy | [1536819](https://bugs.launchpad.net/juju-core/+bug/1536819)
 Add new AZs to existing environment | New availability zones could be added once an environment is bootstrapped, and there's currently no way to let Juju know about them| Landscape (andreas) | [1514616](https://bugs.launchpad.net/juju-core/+bug/1514616)
 Add a wait command | Add native ability to wait for an environment to stablize, a la https://launchpad.net/juju-wait | Stuart Bishop | [1488777](https://bugs.launchpad.net/juju-core/+bug/1488777)
+Need consistent resolvable name for units | Need consistent resolvable name for units | Eco | [1590961](https://bugs.launchpad.net/juju-core/+bug/1590961)
