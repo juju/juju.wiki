@@ -26,5 +26,5 @@
 * [Update Launchpad Dependency](https://github.com/juju/juju/wiki/Update-Launchpad-Dependency)
 * [Writing workers](https://github.com/juju/juju/wiki/Guidelines-for-writing-workers)
 
-**Debugging**
-* [Hacking Upload Tools](https://github.com/juju/juju/wiki/Hacking-upload-tools)
+**Debugging Juju**
+* [Debugging Juju](https://github.com/juju/juju/wiki/Debugging-Juju)
