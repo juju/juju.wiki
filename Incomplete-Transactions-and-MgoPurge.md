@@ -16,12 +16,16 @@ After the tool is run, restart machine agents [3].
 
 These instructions are adapted from mgopurge original one [4] to cater for HA as well as different series.
 
+***
+
 [1]
 On each state server, run:
         sudo stop jujud-machine-* (for trusty)
         sudo systemctl stop jujud-machine-* (for xenial)
 
 I tend to do this from /var/lib/juju/tools/machine-* just to make sure I know what machine I am on.
+
+***
 
 [2]
 On each state server:
@@ -40,12 +44,16 @@ d. Find out each MongoDB *opinion* on the health and status of replicaset by run
 
 There should be one PRIMARY node on one of the state severs and the rest should be SECONDARY.
 
+***
+
 [3]
 On each state server, run:
         sudo start jujud-machine-* (for trusty)
         sudo systemctl start jujud-machine-* (for xenial)
 
 As for [1], I tend to do this from /var/lib/juju/tools/machine-* just to make sure I know what machine I am on.
+
+***
 
 [4]
 https://github.com/mjs/mgopurge
