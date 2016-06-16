@@ -1,7 +1,9 @@
 Configuring log levels in Juju:
 
 1.25: 
-> juju set-env logging-config="<root>=DEBUG"
+```
+juju set-env logging-config="<root>=DEBUG"
+```
 
 2.0: 
 > juju set-model-config logging-config="<root>=DEBUG"
