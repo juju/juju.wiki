@@ -1,6 +1,6 @@
 * Juju Logging
 * Bootstrap
-* Mongo Issues
+* [Mongo Issues](https://github.com/juju/juju/wiki/Mongo-Issues)
 * Networking
 * [Containers](https://github.com/juju/juju/wiki/Containers)
 * SimpleStreams (Images / Tools)
