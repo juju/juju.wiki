@@ -18,7 +18,6 @@
 * [Bug fixes and patching](https://github.com/juju/juju/wiki/Bug-fixes-and-patching)
 * [Contributing](https://github.com/juju/juju/blob/master/CONTRIBUTING.md)
 * [Creating New Repos](https://github.com/juju/juju/wiki/Creating-New-Repos)
-* [KVM instance creation](https://github.com/juju/juju/wiki/KVM-instance-creation)
 * [MongoDB and Consistency](https://github.com/juju/juju/wiki/MongoDB-and-Consistency)
   * [mgo/txn Example] (https://github.com/juju/juju/wiki/mgo-txn-example)
 * [Scripts](https://github.com/juju/juju/wiki/Juju-scripts)
