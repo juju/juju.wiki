@@ -10,7 +10,7 @@ Before running the tool, please sanity check the system:
 Run the mgopurge tool on any state server: Step 3.
 You should get output of what the tool is doing. If you encounter any further problems, this output may be of value, please keep it handy.
 
-After the tool is run, restart machine agents: [stop machine agent](https://github.com/juju/juju/wiki/Stop-Start-Machine-Agent).
+After the tool is run, restart machine agents: [start machine agent](https://github.com/juju/juju/wiki/Stop-Start-Machine-Agent).
 
 These instructions are adapted from mgopurge original one to cater for HA as well as different series.
 
