@@ -1,4 +1,4 @@
-* Juju Logging
+* [Juju Logging](https://github.com/juju/juju/wiki/Juju-Logging)
 * Bootstrap
 * [Mongo Issues](https://github.com/juju/juju/wiki/Mongo-Issues)
 * Networking
