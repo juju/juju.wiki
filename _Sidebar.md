@@ -19,7 +19,6 @@
 * [Contributing](https://github.com/juju/juju/blob/master/CONTRIBUTING.md)
 * [Creating New Repos](https://github.com/juju/juju/wiki/Creating-New-Repos)
 * [KVM instance creation](https://github.com/juju/juju/wiki/KVM-instance-creation)
-* [Managing complexity](https://github.com/juju/juju/wiki/Managing-complexity)
 * [MongoDB and Consistency](https://github.com/juju/juju/wiki/MongoDB-and-Consistency)
   * [mgo/txn Example] (https://github.com/juju/juju/wiki/mgo-txn-example)
 * [Scripts](https://github.com/juju/juju/wiki/Juju-scripts)
