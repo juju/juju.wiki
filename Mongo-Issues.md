@@ -1,1 +1,1 @@
-* Incomplete Transactions and MgoPurge
+* [Incomplete Transactions and MgoPurge](https://github.com/juju/juju/wiki/Incomplete-Transactions-and-MgoPurge)
