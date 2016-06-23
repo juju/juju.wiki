@@ -30,55 +30,75 @@ If you're writing a worker -- and almost everything that juju does happens insid
 
 Let's imagine a worker that reads values from some channel and passes them into some function. Here follows an annotated implementation:
 ```go
-// valuePasser is not exported; export interfaces rather than concrete
-// types wherever practical.
-type valuePasser struct {
-
-    // You must have a tomb, or doom yourself to reimplementing it badly.
-    tomb tomb.Tomb
-
-    // Use your judgment re fields vs vars in the loop method; but at least
-    // use fields for the vars you construct it with, and generally prefer
-    // fields for values that won't be overwritten. Sophisticated workers
-    // often use vars in the loop method to control which branches of the
-    // select are taken, and that's hard enough to follow without other
-    // variables polluting the namespace.
-    values  <-chan int
-    handler func(int) error
+// Config defines the operation of a ValuePasser.
+type Config struct {
+    Values  <-chan int
+    Handler func(int) error
 }
 
-// NewValuePasser returns a worker.Worker that reads values from values and
-// passes them to handler until values is closed or handler returns an error.
-// The caller takes responsibility for stopping, and handling errors from,
-// the returned worker.
-func NewValuePasser(values <-chan int, handler func(int) error) worker.Worker {
+// Validate returns an error if the config is not valid.
+func (config Config) Validate() error {
+    if config.Values == nil {
+        return errors.NotValidf("nil Values")
+    }
+    if config.Handler == nil {
+        return errors.NotValidf("nil Handler")
+    }
+    return nil
+}
+
+// ValuePasser reads int values from a channel and passes them to a handler.
+type ValuePasser struct {
+
+    // You must have at least a tomb, and preferably a catacomb, or doom
+    // yourself to reimplementing them badly.
+    catacomb catacomb.Catacomb
+
+    // It's very convenient to keep dependencies and configuration values
+    // tucked away in their own struct for easy validation and many other
+    // reasons. See howto page elsewhere on the wiki.
+    config Config
+
+    // For runtime state, use your judgment re fields vs vars in the loop
+    // method; but prefer fields for values that won't be overwritten.
+    // Sophisticated workers often use vars in the loop method to control
+    // which branches of the select can be taken, and that's hard enough
+    // to follow without other variables polluting the namespace.
+}
+
+// NewValuePasser returns a ValuePasser configured as supplied.
+func NewValuePasser(config Config) (*ValuePasser, error) {
     
     // This function should do three things:
-    //  * Create and initialise the worker.
-    //    Note that the Tomb doesn't need initialisation; but it's generally
-    //    good to fill these other fields in at this stage, so as to keep the
-    //    next step as clean as possible.   
-    w := &valuePasser{
-        values:  values,
-        handler: handler,
+    //  * Validate the configuration.
+    if err := config.Validate(); err != nil {
+        return errors.Trace(err)
     }
 
-    //  * Run a boilerplate launcher func on its own goroutine.
-    //    It should generally look much like this; it's important that you call
-    //    tomb.Done() exactly once, and that you call tomb.Kill() at least once,
-    //    *before* calling Done.
-    //    Extra stuff in this func is sometimes justifiable but rarely tasteful.
-    go func() {
-        defer w.tomb.Done()
-        w.tomb.Kill(w.loop())
-    }()
+    //  * Create the worker (and initialize any runtime fields).
+    //    Note that Catacomb doesn't need initialisation; but you want to
+    //    create a fully-configured worker, ready to go, in one step, so
+    //    this is the point where you should initialize runtime fields.
+    worker := &ValuePasser{
+        config: config,
+        // maps, chans, whatever
+    }
+
+    //  * Launch the worker.
+    err := catacomb.Invoke(catacomb.Plan{
+        Site: &worker.catacomb,
+        Work: worker.loop,
+    }
+    if err != nil {
+        return nil, errors.Trace(err)
+    }
 
     //  * Return the worker.
-    return w
+    return worker, nil
 }
 
 // loop is where most of the interesting stuff happens. 
-func (w *valuePasser) loop() error {
+func (w *ValuePasser) loop() error {
 
     // If you've got detailed setup to do; watchers to be started, resource
     // cleanup to defer, etc, generally do it here. This is a very simple
@@ -89,13 +109,13 @@ func (w *valuePasser) loop() error {
         select {
 
         // This bit is mandatory. If you get the signal that you're meant to
-        // shut down, you return tomb.ErrDying to the launcher func; this will
-        // then kill the tomb with that error, which (uniquely) does *not*
-        // overwrite a nil tomb error.
-        // You're thus free to call .tomb.Kill(someError) -- or .Kill(nil) --
+        // shut down, you return your catacomb's ErrDying to the launcher func;
+        // this will then kill the catacomb with that error, which (uniquely)
+        // does *not* overwrite a nil catacomb error.
+        // You're thus free to call .catacomb.Kill(someError) -- or .Kill(nil) --
         // elsewhere, and this case needn't to worry about why it's dying.
-        case <-w.tomb.Dying():
-            return tomb.ErrDying
+        case <-w.catacomb.Dying():
+            return w.catacomb.ErrDying()
         
         // Here's where you need to pay most of your attention, because it'll
         // differ with each worker you write. The common features are that you
@@ -120,12 +140,12 @@ func (w *valuePasser) loop() error {
 }
 
 // Kill is boilerplate and should look exactly like this.
-func (w *valuePasser) Kill() {
-    w.tomb.Kill(nil)
+func (w *ValuePasser) Kill() {
+    w.catacomb.Kill(nil)
 }
 
 // Wait is boilerplate and should look exactly like this.
-func (w *valuePasser) Wait() error {
-    return w.tomb.Wait()
+func (w *ValuePasser) Wait() error {
+    return w.catacomb.Wait()
 }
 ```
