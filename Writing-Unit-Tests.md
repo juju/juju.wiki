@@ -261,7 +261,7 @@ checking, so we end up extracting two pieces:
 
     func minimalConfig() sut.Config {
         return sut.Config{
-            Facade:   nil,
+            Facade:   struct{ sut.Facade }{},
             Identity: "some-id",
             Clock:    struct{ clock.Clock }{},
             MinDelay: time.Second,
