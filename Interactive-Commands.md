@@ -9,7 +9,7 @@ Some commands in Juju are interactive.  To keep the UX consistent across the pro
 * Prompts should tell the user what to do, not ask them questions.  
 `Enter a name: ` rather than `What name do you want?`
 * The only time a prompt should end with a question mark is for yes/no questions.
-`Use foobar as network? (Y/n)`
+`Use foobar as network? (Y/n): `
 * Yes/no questions should always end with (y/n), with the default answer capitalized.
 * Try to always format the question so you can make yes the default. 
 * Prompts that request the user choose from a list of options should start `Select a ...`
