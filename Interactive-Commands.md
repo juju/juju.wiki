@@ -16,9 +16,11 @@ Some commands in Juju are interactive.  To keep the UX consistent across the pro
 * Prompts that request the user enter text not from a list should start `Enter ....`
 * Most prompts should have a reasonable default, shown in brackets just before the colon, which can be accepted by just hitting enter.
 `Select a cloud [localhost]: `
-* Questions that have a list of answers should print out those options before the prompt.
+* Questions that have a list of answers should print out those options before the prompt.  
+* Options should be consistently sorted in a logical manner (usually alphabetical).
+* Options should be a single short word, if possible.
 * Selecting from a list of options should always be case insensitive.
-* If an incorrect selection is entered, print a short error and reprint the prompt, but do not reprint the list of options.
+* If an incorrect selection is entered, print a short error and reprint the prompt, but do not reprint the list of options. No blank line should be printed between the error and the corresponding prompt.
 * Always print a blank line between prompts.
 
 Sample:
