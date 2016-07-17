@@ -207,9 +207,11 @@ Example: https://github.com/juju/juju/tree/master/worker/hostkeyreporter
 # CLI & hook tools
 
 Example:
-- https://github.com/juju/juju/blob/master/cmd/juju/model/get.go
-- https://github.com/juju/juju/blob/master/cmd/juju/model/get_test.go
-- https://github.com/juju/juju/blob/master/cmd/juju/model/export_test.go
+* https://github.com/juju/juju/blob/master/cmd/juju/model/get.go
+* https://github.com/juju/juju/blob/master/cmd/juju/model/get_test.go
+* https://github.com/juju/juju/blob/master/cmd/juju/model/export_test.go
+
+...
 
 - Do command names use the standard, pre-existing verbs and nouns?
   * Reuse the verbs and nouns used by other commands instead of inventing new ones.
