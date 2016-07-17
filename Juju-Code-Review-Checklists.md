@@ -6,7 +6,7 @@
 * [state checklist](#state)
 * [apiserver checklist](#apiserver)
 * [api checklist](#api)
-* [Workers checklist](#Workers)
+* [Workers checklist](#workers)
 * [CLI and hook tools checklist](#cli--hook-tools)
 
 # Introduction
