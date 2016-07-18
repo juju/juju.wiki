@@ -17,6 +17,7 @@
 * [Blocking bugs process](https://github.com/juju/juju/wiki/Blocking-bugs)
 * [Bug fixes and patching](https://github.com/juju/juju/wiki/Bug-fixes-and-patching)
 * [Contributing](https://github.com/juju/juju/blob/master/CONTRIBUTING.md)
+* [Code Review Checklists](https://github.com/juju/juju/wiki/Code-Review-Checklists)
 * [Creating New Repos](https://github.com/juju/juju/wiki/Creating-New-Repos)
 * [MongoDB and Consistency](https://github.com/juju/juju/wiki/MongoDB-and-Consistency)
   * [mgo/txn Example] (https://github.com/juju/juju/wiki/mgo-txn-example)
