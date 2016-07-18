@@ -2,12 +2,13 @@
 
 * [Introduction](#introduction)
 * [Using the checklists](#using-the-checklists)
-* [General checklist](#general)
-* [state checklist](#state)
-* [apiserver checklist](#apiserver)
-* [api checklist](#api)
-* [Workers checklist](#workers)
-* [CLI and hook tools checklist](#cli--hook-tools)
+* Checklists
+  + [General](#general)
+  + [state](#state)
+  + [apiserver](#apiserver)
+  + [api](#api)
+  + [Workers](#workers)
+  + [CLI and hook tools](#cli--hook-tools)
 
 # Introduction
 
