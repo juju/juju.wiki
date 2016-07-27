@@ -175,6 +175,7 @@ Example: https://github.com/juju/juju/tree/master/api/migrationflag
   the actual API?
 - Are client side API facades thin with business logic pushed out to
   workers and top level packages?
+- Are there signature changes - changes in calls input/output/rename - that require version bumping?
 
 # Workers
 
