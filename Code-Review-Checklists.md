@@ -214,6 +214,13 @@ Example:
 
 ...
 
+Note that most CLI changes will need to be communicated to QA and Doc teams.
+ * Did command output, especially yaml and json, change?
+ * Did command input - arguments, flags - change?
+ * Was a new command added? Was an old command deleted?
+
+...
+
 - Do command names use the standard, pre-existing verbs and nouns?
   * Reuse the verbs and nouns used by other commands instead of inventing new ones.
   * Unless otherwise approved by the product manager.
