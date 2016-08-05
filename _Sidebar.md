@@ -24,6 +24,7 @@
 * [Scripts](https://github.com/juju/juju/wiki/Juju-scripts)
 * [Update Launchpad Dependency](https://github.com/juju/juju/wiki/Update-Launchpad-Dependency)
 * [Writing workers](https://github.com/juju/juju/wiki/Guidelines-for-writing-workers)
+* [Reviewboard Tips](https://github.com/juju/juju/wiki/Reviewboard-Tips-and-Tricks)
 
 **Debugging Juju**
 * [Debugging Juju](https://github.com/juju/juju/wiki/Debugging-Juju)
