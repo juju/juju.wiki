@@ -28,7 +28,7 @@ is a little Perl program which rewrites requests to the configured
 Ubuntu mirrors. You can find an appropriate version here:
 https://gist.github.com/mjs/90ac9f9d3dde4f511f02c0c4cbc4da00
 
-Remmber to edit the selected mirror to suit your location.
+Remember to update the mirror to suit your location.
 
 Once the configuration is ready, restart squid-deb-proxy like this:
 
