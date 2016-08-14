@@ -26,5 +26,6 @@
 * [Writing workers](https://github.com/juju/juju/wiki/Guidelines-for-writing-workers)
 * [Reviewboard Tips](https://github.com/juju/juju/wiki/Reviewboard-Tips-and-Tricks)
 
-**Debugging Juju**
+**Debugging and QA**
 * [Debugging Juju](https://github.com/juju/juju/wiki/Debugging-Juju)
+* [Faster LXD] (https://github.com/juju/juju/wiki/Faster-LXD)
