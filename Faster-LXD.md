@@ -92,5 +92,25 @@ enable-os-refresh-update: true
 enable-os-upgrade: false
 ```
 
-Keep this in a file and pass it as the `--config` option to `juju
-bootstrap` and `juju add-model`.
+You can keep this in a file and pass it as the `--config` option to `juju
+bootstrap` and `juju add-model` but a more convenient approach is to create a custom LXD cloud with these options set. A section like this in `~/.local/share/juju/clouds.yaml` will define a LXD cloud called "dev":
+
+```
+clouds:
+  dev:
+    type: lxd
+    config:
+      apt-http-proxy: http://10.0.8.1:8888
+      default-series: xenial
+      enable-os-refresh-update: true
+      enable-os-upgrade: false
+      logging-config: <root>=DEBUG
+```
+
+This can then be used like this:
+
+```
+juju bootstrap foo dev
+```
+
+This is somewhat easier than having to remember to add --config to the bootstrap and add-model commands.
