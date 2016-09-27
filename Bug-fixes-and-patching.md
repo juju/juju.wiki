@@ -35,3 +35,36 @@ does happen.
 Now your new branch is ready to follow the same pull request and review
 process as the original fix. Be sure to note that this is a patch
 from a backport and link to the previous review.
+
+Patching 3rd Party Libraries
+============================
+
+Sometimes upstream can take months or longer to accept a patch, or even
+acknowledge it. In order to apply said fixes in releases/tests you can
+add a patch to  the juju patches directory.
+
+It then applies those patches during CI runs from the $GOPATH/src directory
+with the first path element removed. SO like the following from `$GOPATH/src`.
+
+```
+patch -p1 < $GOPATH/src/github.com/juju/juju/patches/your-patch.diff
+``` 
+
+Patch files should have the extension `.diff` or `.patch`.
+
+So if you were patching something in mgo v2 the start of the patch would
+look something like:
+
+```
+diff --git a/afile.go b/afile.go
+index 59723e6..1c72091 100644
+--- a/gopkg.in/mgo.v2/afile.go
++++ b/gopkg.in/mgo.v2/afile.go
+@@ -30,43 +30,29 @@ import (
+ 	"sync"
+ )
+```
+
+There is a README in the patchces directory with some additional information.
+
+Credit goes to babbageclunk (Christian Muirhead) and mgz (Martin Packman).
