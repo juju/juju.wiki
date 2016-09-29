@@ -9,5 +9,5 @@
 * [Misc Topics / Pointers](https://github.com/juju/juju/wiki/Debugging-Juju---Misc-Topics---Pointers)
 
 ## Testing helpers and utilities
-* [Juju testing](https://github.com/juju/juju/wiki/Juju-testing)
-* [Juju utils](https://github.com/juju/juju/wiki/Juju-utils)
+* [Juju testing](https://github.com/juju/testing)
+* [Juju utils](https://github.com/juju/utils)
