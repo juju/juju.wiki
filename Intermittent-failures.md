@@ -10,10 +10,18 @@ Take the linked bug above as an example.
            Test [creates and starts](https://goo.gl/LQNepS) a
          / listener in a [select loop](https://goo.gl/Md5xq6)   
         |
-        |       
-       /                                    
-|-----+-------+-----+--------------------------+------------------>
-              ^      \_first loop has zero delay and
+        |                    clock.Advance(duration)
+       /                   / [moves time forward](https://goo.gl/hbpAvp)
+      |                   |
+      |                   |          clock.Advance moves time forward
+      |                   |        / simultaneously triggering
+      |                   |       |
+|-----+-------+-----+-----+-------+------------+------------------>
+              |     |              \_worker select loop now 
+              |     |                listens on channel with real 
+              |     |                [delay](https://goo.gl/RHlfVC)
+              |     |
+              |      \_first loop has zero delay and
               |        [immediately fires](https://goo.gl/FbJ3KD)
               |
               worker sets up 
