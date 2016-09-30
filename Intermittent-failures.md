@@ -5,6 +5,7 @@ testing.Clock fixes everything, except some things.
 
 While working on [lp:1607044](https://bugs.launchpad.net/juju/+bug/1607044) at the September 2016 quality sprint we determined that there are some timing issues when advancing a clock concurrently with relying on it for timing.
 
+## Happy path
 ```
 Take the linked bug above as an example.
            Test creates and starts a
@@ -35,8 +36,9 @@ Take the linked bug above as an example.
               worker sets up a select 
               loop https://goo.gl/FbJ3KD
               listening on <-clock.After(delay)
-
-
+```
+## Unhappy path
+```
            Test creates and starts a
          / worker, https://goo.gl/LQNepS    
         |
