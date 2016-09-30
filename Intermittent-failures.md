@@ -1,5 +1,7 @@
-testing.Clock
-=============
+**NB:** This page is linked to from an error message logged in github.com/juju/testing/clock.go`.
+
+# testing.Clock
+
 
 While working on [lp:1607044](https://bugs.launchpad.net/juju/+bug/1607044) at the September 2016 quality sprint we determined that there are some timing issues when advancing a clock concurrently with relying on it for timing.
 
