@@ -13,15 +13,15 @@ Take the linked bug above as an example.
         |                    clock.Advance(duration) https://goo.gl/hbpAvp
        /                   / moves time forward.
       |                   |
-      |                   |          clock.Advance moves time forward
-      |                   |        / concurrently, triggering alarms
-      |                   |       | 
-      |                   |       |               Happy clock.Advance called  
-      |                   |       |             / second, clock.waiting conatains        
-      |                   |       |            |  alarm 
-      |                   |       |            |            Test passes
-      |                   |       |            |          / 
-|-----+-------+-----+-----+-------+------------+---------+-----> 
+      |                   |          
+      |                   |         
+      |                   |        
+      |                   |                      Happy clock.Advance called  
+      |                   |                    / second, clock.waiting conatains        
+      |                   |                   |  alarm 
+      |                   |                   |          Test passes
+      |                   |                  /         / 
+|-----+-------+-----+-----+-------+---------+--+------+-----> 
               |     |             |             \
               |     |             |               Worker receives struct on channel
               |     |             |               calls worker function
@@ -46,18 +46,18 @@ Take the linked bug above as an example.
       |                   |         
       |                   |        
       |                   |                       
-      |                   |                       Unhappy path clock.Advance happens first        
-      |                   |                     / So nothing in clock.waiting when alarms  
-      |                   |                    |  notified.
-      |                   |                    |                Test times out.
-      |                   |                   /              /  
-|-----+-------+-----+-----+-------+----------+-+-----------+--->  
-              |     |             |             \ 
-              |     |             |               worker continues waiting on select    
-              |     |             |          
-              |     |              \_worker select loop now 
-              |     |                listens on channel with real 
-              |     |                [delay](https://goo.gl/RHlfVC)
+      |                   |            Unhappy path clock.Advance happens first        
+      |                   |          / So nothing in clock.waiting when alarms  
+      |                   |         |  notified.
+      |                   |         |                       Test times out.
+      |                   |        /                      /  
+|-----+-------+-----+-----+-------+------+-------+-------+------->  
+              |     |                    |        \ 
+              |     |                    |          worker continues waiting on select    
+              |     |                    |          
+              |     |                     \ worker select loop now 
+              |     |                       listens on channel with real 
+              |     |                       [delay](https://goo.gl/RHlfVC)
               |     |
               |      \_first run through loop has zero delay and
               |        immediately fires https://goo.gl/FbJ3KD
