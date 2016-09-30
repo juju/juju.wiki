@@ -15,7 +15,8 @@ Take the linked bug above as an example.
       |                   |
       |                   |          clock.Advance moves time forward
       |                   |        / simultaneously triggering
-      |                   |       |
+      |                   |       |             /
+      |                   |       |            |
 |-----+-------+-----+-----+-------+------------+------------------>
               |     |              \_worker select loop now 
               |     |                listens on channel with real 
