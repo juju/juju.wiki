@@ -31,7 +31,7 @@ To illustrate the issue in the linked bug we've outlined the happy and unhappy p
               |     |             |               calls worker function
               |     |              \_worker select loop now 
               |     |                listens on channel with real 
-              |     |                [delay](https://goo.gl/RHlfVC)
+              |     |                delay: https://goo.gl/RHlfVC
               |     |
               |      \_first run through loop has zero delay and
               |        immediately fires https://goo.gl/FbJ3KD
@@ -62,7 +62,7 @@ To illustrate the issue in the linked bug we've outlined the happy and unhappy p
               |     |                    |          
               |     |                     \ worker select loop now 
               |     |                       listens on channel with real 
-              |     |                       [delay](https://goo.gl/RHlfVC)
+              |     |                       delay: https://goo.gl/RHlfVC
               |     |
               |      \_first run through loop has zero delay and
               |        immediately fires https://goo.gl/FbJ3KD
