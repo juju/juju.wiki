@@ -1,4 +1,4 @@
-**NB:** This page is linked to from an error message logged in github.com/juju/testing/clock.go`.
+**NB:** This page is linked to from an error message logged in `github.com/juju/testing/clock.go`.
 
 # testing.Clock
 
