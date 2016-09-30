@@ -1,8 +1,6 @@
 testing.Clock
 =============
 
-testing.Clock fixes everything, except some things.
-
 While working on [lp:1607044](https://bugs.launchpad.net/juju/+bug/1607044) at the September 2016 quality sprint we determined that there are some timing issues when advancing a clock concurrently with relying on it for timing.
 
 To fix this we've added a clock.WaitAdvance method. This method simply waits until there is something in clock.waiting before advancing. In the case of a happy (common, expected) path, this doesn't wait at all. Only in the case of the unhappy (unexpected, rare) path does it pause to allow clock.waiting to be populated.  
