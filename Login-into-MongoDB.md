@@ -17,7 +17,7 @@ On xenial, juju-mongodb3.2 should include the mongo client, so run it from its i
 $ /usr/lib/juju/mongo3.2/bin/mongo 127.0.0.1:37017/juju -u admin -p <password> --sslAllowInvalidCertificates --ssl --authenticationDatabase admin
 ```
 
-The following script automates will SSH to a controller machine and start a mongo shell. It optionally takes the machine to connect to and the model name (defaulting to machine "0" in the model named "controller").
+The following script will SSH to a controller machine and start a mongo shell. It optionally takes the machine to connect to and the model name (defaulting to machine "0" in the model named "controller"). Use `juju switch` to ensure the desired controller is selected.
 
 ```
 #!/bin/bash
