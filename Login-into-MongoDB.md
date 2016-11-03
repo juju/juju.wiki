@@ -1,6 +1,6 @@
 # Script (Juju 2.0 only)
 
-The following script will SSH to a Juju 2.0 controller machine and start a mongo shell. It optionally takes the machine to connect to and the model name (defaulting to machine "0" in the model named "controller"). Use `juju switch` to ensure the desired controller is selected.
+The following script will SSH to a Juju 2.0 controller machine and start a mongo shell. It optionally takes the machine to connect to and the model name (defaulting to machine "0" in the model named "controller"). Use `juju switch` first to ensure the desired controller is selected.
 
 ```bash
 #!/bin/bash
