@@ -21,6 +21,5 @@ discouraged. If you are unsure whether mgopurge will help in a given
 situation or if you're unsure of how to use it, please ask a Juju core
 developer.
 
-As of today, the mgopurge can now be found at:
-https://github.com/juju/mgopurge. The old repo at
-https://github.com/mjs/mgopurge now points there.
+As of today, the mgopurge can now be found at
+https://github.com/juju/mgopurge. 
