@@ -52,6 +52,7 @@ in your head. YMMV.
   * Or justification why external QA is not possible
 - Is all state non-global?
   * There should be no global variables/state.
+  * _package level logging is an excepted_
 - Are there unit tests with reasonable coverage?
 - Are the unit tests actually unit tests?
   * Wherever possible, unit tests should not involve functionality
