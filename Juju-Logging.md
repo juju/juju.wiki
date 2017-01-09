@@ -7,17 +7,17 @@ juju set-env logging-config="<root>=DEBUG"
 
 2.0: 
 ```
-juju set-model-config logging-config="<root>=DEBUG"
+juju model-config logging-config="<root>=DEBUG"
 ```
 
 You can also set different logging levels for different packages in juju like this:
 ```
-juju set-model-config logging-config="<root>=INFO;juju.container.lxd=DEBUG"
+juju model-config logging-config="<root>=INFO;juju.container.lxd=DEBUG"
 ```
 
 For 2.0, to change the logging level for actions around managing models, you will need to change the log level in the controller model:
 ```
-juju set-model-config logging-config="<root>=DEBUG" -m controller
+juju model-config logging-config="<root>=DEBUG" -m controller
 ```
 
 The levels of logging you can specify are:
