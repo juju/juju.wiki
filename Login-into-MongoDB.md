@@ -44,5 +44,7 @@ Then log in to the shell like this:
 mongo 127.0.0.1:37017/juju --authenticationDatabase admin --ssl --username admin --password "<password>"
 ```
 
+# For Juju 1.x 
 
+Use ```oldpassword``` instead of ```statepassword``` in scripts and commands above.
 
