@@ -11,7 +11,7 @@
     - [Cloud init](https://bugs.launchpad.net/cloud-init)
 
 ### See if it is a dup
-* A quick launchpad search should suffice.  Cheryl will usually catch dups because she Sees All (like the eye of Sauron)
+* A quick launchpad search should suffice.  
 
 ### Make sure the problem is well defined
 * Are there recreate steps?  An error message or actual vs expected behavior?
