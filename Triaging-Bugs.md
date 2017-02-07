@@ -20,7 +20,7 @@
 
 ### Is sufficient information present such that someone could pick up the bug for analysis in a few days (weeks)?
 * Logs relevant to the problem:
-    - Container issues (lxc) should include logs in /var/lib/juju/containers/* on the host(s)
+    - Container issues (lxc/lxd) should include logs in /var/lib/juju/containers/* on the host(s)
     - State server / controller logs with DEBUG if possible
     - Unit logs
     - /var/log/syslog for database issues
