@@ -6,6 +6,7 @@
 * Documentation bugs are tracked as issues in github:  https://github.com/juju/docs/issues
     - You can open the doc issue, then mark the launchpad bug as invalid, referencing the issue you created (if it was a juju core dev that opened the bug, you can kindly direct them to open the doc issue themselves :)
 * Other common projects are:
+    - [Juju-GUI](https://github.com/juju/juju-gui)
     - [MAAS](https://launchpad.net/maas)
     - [Cloud init](https://bugs.launchpad.net/cloud-init)
 
