@@ -11,7 +11,9 @@
     - [Cloud init](https://bugs.launchpad.net/cloud-init)
 
 ### Juju versions
-* Bugs related to Juju 1.x are tracked in ["juju-core"](https://bugs.launchpad.net/juju-core/) project in launchpad. Juju 1.25.x is the only supported version and the project only accepts Critical bugs. 
+* Bugs related to Juju 1.x are tracked in ["juju-core"](https://bugs.launchpad.net/juju-core/) project in launchpad. 
+    - Juju 1.25.x is the latest version available in this series.
+    - This project only accepts Critical bugs. 
 * Bugs related to Juju 2.x are tracked in ["juju"](https://bugs.launchpad.net/juju) project in launchpad.
 
 ### See if it is a dup
