@@ -55,9 +55,10 @@
     - High bugs should be evaluated:
         * Stakeholder bugs are generally targeted to the next milestone
     - Generally, Medium and Low bugs are not targeted to a milestone
-* "juju" should always be present as the series for the current development release
-* Use "Target to series" to add the release where bug was found
-* Use "Target to series" to also target other versions (for e.g. a bug reported against 2.0.x will also target 2.1 as well as "juju" to reflect 2.2)
+* Target series:
+    - "juju" should always be present as the series for the current development release
+    - Use "Target to series" to add the release where bug was found
+    - Use "Target to series" to also target other versions (for e.g. a bug reported against 2.0.x will also target 2.1 as well as "juju" to reflect 2.2)
 * Tag as appropriate.
     - Tags should be used to get a quick view of bugs of a certain class.  i.e. "usability" or "destroy-controller".
     - "eda" = Escaped Defect Analysis. Add it to bugs that come from outside of QA and could have been caught by functional tests. QA regularly review these bugs and add tests where needed.  
