@@ -9,6 +9,7 @@
     - [Juju-GUI](https://github.com/juju/juju-gui)
     - [MAAS](https://launchpad.net/maas)
     - [Cloud init](https://bugs.launchpad.net/cloud-init)
+    - [Cloud Images](https://bugs.launchpad.net/cloud-images)
 
 ### Juju versions
 * Bugs related to Juju 1.x are tracked in ["juju-core"](https://bugs.launchpad.net/juju-core/) project in launchpad. 
