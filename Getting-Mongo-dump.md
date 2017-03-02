@@ -1,7 +1,7 @@
 
 On controller machine, run:
 
-mongodump -h 127.0.0.1 --port 37017  --ssl -u admin -p <password> --authenticationDatabase admin --db juju
+`mongodump -h 127.0.0.1 --port 37017  --ssl -u admin -p <password> --authenticationDatabase admin --db juju`
 
 On juju 2.1, this seems to be wrong, and the following is required:
 
