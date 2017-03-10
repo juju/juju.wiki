@@ -23,3 +23,5 @@ developer.
 
 As of today, the mgopurge can now be found at
 https://github.com/juju/mgopurge. 
+
+Releases for mgopurge can be found at https://github.com/juju/mgopurge/releases. This includes binary releases of the tool.
