@@ -33,7 +33,7 @@ Mode details can be found by running help on mgopurge command itself. Here is th
 > mgopurge -password "...." -yes -stages prune
 
 * This can be run on live system. In fact, we'd recommend running this periodically as cron job. From 2.2, similar functionality will be run every couple of hours by Juju itself.
-* In HA setup, this can be run on any node, preferably on primary.
+* In HA setup, this can be run on any node. It is most efficient to run this command on a primary node.
 
 ## Compacting
 
