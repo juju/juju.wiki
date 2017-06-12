@@ -10,13 +10,15 @@ Be aware that the profiler incurs a performance cost. It's probably not a good i
 
 Examples:
 
+Queries that took more than 50ms:
 ```
-# Queries that took more than 50ms
 db.system.profile.find({millis: {$gt: 50}})
+```
 
-# Top 10 collections involved with recorded queries in the last 60s
-(just to give you an idea of what's possible)
+Top 10 collections involved with recorded queries in the last 60s:
+(just to show what's possible)
 
+```
 db.system.profile.aggregate([
   { $match: {ts: { $gt: new Date(new Date() - (60 * 1000))}} },
   { $group: {_id: "$ns", count: {$sum: 1}} },
