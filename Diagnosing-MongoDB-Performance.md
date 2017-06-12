@@ -50,3 +50,19 @@ The base command for use on a Juju controller is:
 The meaning of the output fields is documented here: https://docs.mongodb.com/manual/reference/program/mongostat/#fields
 
 With MongoDB 3.4 you can add more fields but not with 3.2.
+
+# Observing Current Activity
+
+If you suspect the MongoDB server may be taking a long time on a particular activity the `db.currentOp()` command will show you what the server is currently up to.
+
+# Collection Stats
+
+A large amount of useful statistics about a particular collection can be obtained like this in the mongo shell:
+
+```
+db.<collection>.stats()
+```
+
+
+
+
