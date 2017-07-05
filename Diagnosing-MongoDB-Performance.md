@@ -10,6 +10,13 @@ Be aware that the profiler incurs a performance cost. It's probably not a good i
 
 Examples:
 
+Getting the mongo shell going:
+```
+user=$(basename `ls -d /var/lib/juju/agents/machine-*`)
+password=`sudo grep statepassword /var/lib/juju/agents/machine-*/agent.conf  | cut -d' ' -f2`
+/usr/lib/juju/mongo*/bin/mongo 127.0.0.1:37017/juju  --authenticationDatabase admin --ssl --sslAllowInvalidCertificates --username "$user" --password "$password"
+```
+
 Queries that took more than 50ms:
 ```
 db.system.profile.find({millis: {$gt: 50}})
@@ -34,6 +41,7 @@ mongotop shows per collection stats at regular intervals. It's useful for find t
 The base commmand for use on a Juju controller is:
 
 ```
+# user and password as above
 /usr/lib/juju/mongo*/bin/mongotop --host 127.0.0.1:37017  --authenticationDatabase admin --ssl --sslAllowInvalidCertificates --username "$user" --password "$password" <interval in seconds>
 ```
 
@@ -46,6 +54,7 @@ mongostat periodically reports various stats from the mongod server. It may help
 The base command for use on a Juju controller is:
 
 ```
+# user and password as above
 /usr/lib/juju/mongo*/bin/mongostat --host 127.0.0.1:37017  --authenticationDatabase admin --ssl --sslAllowInvalidCertificates --username "$user" --password "$password" <interval in seconds>
 ```
 
