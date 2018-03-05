@@ -29,7 +29,7 @@ $ sudo grep statepassword /var/lib/juju/agents/machine-*/agent.conf | cut -d' ' 
 On xenial, juju-mongodb3.2 should include the mongo client, so run it from its installed directory:
 
 ```bash
-/usr/lib/juju/mongo3.2/bin/mongo 127.0.0.1:37017/juju -u admin -p "<password>" --sslAllowInvalidCertificates --ssl --authenticationDatabase admin
+/usr/lib/juju/mongo3.2/bin/mongo 127.0.0.1:37017/juju -u "machine-0" -p "<password>" --sslAllowInvalidCertificates --ssl --authenticationDatabase admin
 ```
 
 For older Juju versions where MongoDB 2 is in use, install mongodb-clients:
