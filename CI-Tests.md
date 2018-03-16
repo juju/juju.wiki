@@ -10,7 +10,7 @@ make install-deps
 
 ### The Scripts
 
-The scripts under juju-ci-tools are generally divided into three categories: 
+The scripts under acceptancetests are generally divided into three categories: 
 
 * The CI tests themselves, that get run by jenkins and show pass/fail.  These scripts have the prefix "assess", i.e. assess_recovery.py.
 * Unit tests of the helper scripts. These scripts are in the 'tests' subdirectory and have the prefix "test", i.e. tests/test_jujupy.py. 
