@@ -1,0 +1,1 @@
+**Note:** Many of these wiki pages are out-of-date. Please refer to the material at https://discourse.jujucharms.com/, especially content within the [Development](https://discourse.jujucharms.com/c/devel) category.  
