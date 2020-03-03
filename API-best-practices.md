@@ -1,4 +1,5 @@
 
+> [Migrated to Discourse](https://discourse.jujucharms.com/t/api-best-practices/2724) 
 
 ## Facades
 
