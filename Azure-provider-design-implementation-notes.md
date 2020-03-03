@@ -1,3 +1,5 @@
+> [Migrated to Discourse](https://discourse.jujucharms.com/t/provider-implementation-notes/2725)
+
 This page describes the Azure provider.
 
 Azure currently has two "stacks": Service Management ("classic"), and Resource Manager ("ARM"). We talk here mostly about the ARM stack, which is replacing the classic stack. Juju has support for the legacy/classic stack, but it is in maintenance-only mode, and any new environments will be ARM-based.
