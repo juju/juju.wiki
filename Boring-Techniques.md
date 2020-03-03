@@ -1,4 +1,5 @@
-
+# [Migrated to Discourse](https://discourse.jujucharms.com/t/read-before-contributing/47)
+-----
 
 # Boring Techniques
 
