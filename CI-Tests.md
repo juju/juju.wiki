@@ -1,3 +1,7 @@
+# Migrated to [Discourse](https://discourse.jujucharms.com/t/continuous-integration-testing/2756)
+
+-----
+
 Juju has many Continuous Integration (CI) tests that run whenever new code is checked in. These are long-running integration tests that do actual deploys to clouds, to ensure that juju works in real-world environments.
 
 ### Local Environment Setup
