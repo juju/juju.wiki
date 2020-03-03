@@ -1,3 +1,5 @@
+# Migrated to [discourse](https://discourse.jujucharms.com/t/how-to-write-and-apply-a-bug-fix-for-juju/2755)
+----
 juju and Bug Fixes
 ==================
 
