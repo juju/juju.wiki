@@ -50,9 +50,9 @@ func (config Config) Validate() error {
 // ValuePasser reads int values from a channel and passes them to a handler.
 type ValuePasser struct {
 
-    // You must have at least a tomb, and preferably a catacomb, or doom
-    // yourself to reimplementing them badly.
-    catacomb catacomb.Catacomb
+    // You must have at least a tomb, or a catacomb if you have child 
+    // workers, or doom yourself to re-implementing them badly.
+    tomb tomb.Tomb
 
     // It's very convenient to keep dependencies and configuration values
     // tucked away in their own struct for easy validation and many other
@@ -85,10 +85,7 @@ func NewValuePasser(config Config) (*ValuePasser, error) {
     }
 
     //  * Launch the worker.
-    err := catacomb.Invoke(catacomb.Plan{
-        Site: &worker.catacomb,
-        Work: worker.loop,
-    }
+    err := worker.tomb.Go(worker.loop)
     if err != nil {
         return nil, errors.Trace(err)
     }
@@ -110,12 +107,12 @@ func (w *ValuePasser) loop() error {
 
         // This bit is mandatory. If you get the signal that you're meant to
         // shut down, you return your catacomb's ErrDying to the launcher func;
-        // this will then kill the catacomb with that error, which (uniquely)
-        // does *not* overwrite a nil catacomb error.
-        // You're thus free to call .catacomb.Kill(someError) -- or .Kill(nil) --
+        // this will then kill the tomb with that error, which (uniquely)
+        // does *not* overwrite a nil tomb error.
+        // You're thus free to call .tomb.Kill(someError) -- or .Kill(nil) --
         // elsewhere, and this case needn't to worry about why it's dying.
-        case <-w.catacomb.Dying():
-            return w.catacomb.ErrDying()
+        case <-w.tomb.Dying():
+            return tomb.ErrDying
         
         // Here's where you need to pay most of your attention, because it'll
         // differ with each worker you write. The common features are that you
@@ -141,11 +138,11 @@ func (w *ValuePasser) loop() error {
 
 // Kill is boilerplate and should look exactly like this.
 func (w *ValuePasser) Kill() {
-    w.catacomb.Kill(nil)
+    w.tomb.Kill(nil)
 }
 
 // Wait is boilerplate and should look exactly like this.
 func (w *ValuePasser) Wait() error {
-    return w.catacomb.Wait()
+    return w.tomb.Wait()
 }
 ```
