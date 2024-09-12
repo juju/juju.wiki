@@ -1,1 +1,0 @@
-[KVM instance creation](https://github.com/juju/juju/wiki/KVM-instance-creation)
