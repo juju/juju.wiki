@@ -5,9 +5,6 @@
 
 A facade is a collection of API methods organised for a specific purpose. It's a pretty fundamental concept: our versioning is at facade granularity, and a facade's most fundamental responsibility is to validate incoming API calls and *ensure that they're sensible* before taking action.
 
-### What exactly is a Facade?
-
-Any type can be a facade; but if it doesn't have exported methods with suitable signatures, it won't be very interesting. Specifically, when a tyype is treated as a facade, any exported methods which (1) take either 0 or 1 args; and (2) returns either (result) or (result, error) will be exposed over the websocket rpc connection.
 
 ### How is a Facade used by other code?
 
