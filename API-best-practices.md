@@ -10,25 +10,9 @@ A facade is a collection of API methods organised for a specific purpose. It's a
 
 When an api request is received, the apiserver chooses a facade constructor, based on the request's rootName and version; then constructs the facade and calls the method corresponding to the request's methodName. (Many details elided.) Note that the facade is created for the use of, and persists only for the lifetime of, a single request.
 
-### Why would I want to write a Facade?
-
-If any of the following conditions applies:
-
-  * you're writing a new worker inside an agent
-  * you're changing some existing worker, and it needs new capabilities
-  * you're exposing some new domain of functionality to an external user
-  * you're changing or extending some such exposed functionality
-
-...you need to be writing and registering a new Facade. If it's a new worker or a new domain, it should definitely be in a new subpackage of `apiserver`; if it's a change to an existing one it *still* needs a new facade -- to be registered under a new version -- but it should go in the same package as its predecessors.
-
 ### How do I write a Facade?
 
-  * *don't import state*
-  * really, *please*, don't import state
-  * define or locate interfaces that expose the *capabilities* your facade requires
-      * these might well be or want to be defined under `core`, if they're semi-mature
-      * if it's a locally defined interface that's fine too
-      * if it's defined somewhere else in the codebase, be suspicious: probably, either you're depending on unnecessary concretions, or that interface is defined in the wrong place.
+  * define local use interfaces that expose the *capabilities* your facade requires
   * write a simple constructor for your facade, most likely using the [config-struct pattern](https://github.com/juju/juju/wiki/howto:-implement-effective-config-structs), and making sure to include an `apiserver/common.Authorizer`:
 
         package whatever
@@ -116,15 +100,12 @@ If any of the following conditions applies:
             config Config
         }
 
-  * then write some tests for your validation and your constructor, to make sure they error when they should, and in the same way, etc.
-  * *now* you can write a super-clean test fixture that sets up a valid config and gives you easy access to all the bits you need
+  * ensure that you test the authorizer
   * and finally you can get to implementing the actual API methods :). Do realise, though, that that's really quite a small amount of code, and the responsibilities are hopefully as unambiguous as can be.
 
 ### What should Facade methods actually look like?
 
-Any exceptions to the below should be discussed with fwereade before landing.
-
-  * They should always take a single argument, of a type defined in `apiserver/params`, that contains a *slice* of independent instructions.
+  * They should always take a two arguments, the first should be a `context.Context`, of a type defined in `rpc/params`, that contains a *slice* of independent instructions.
   * That type should very frequently be `params.Entities`, which specifies any number of juju-defined entities using the canonical homogeneous id representation.
   * They may or may not wish to return an error, and frequently shouldn't; if a facade method does return a top-level error, that error should indicate complete failure of the required machinery -- e.g. failure to construct a fine-grained authorization func -- rather than mere failure of one of the list of operations requested in the call.
   * With that in mind, many Facade methods will want to return `params.ErrorResults` alone, which contains the list of errors corresponding to the list of requested operations. It's fine and expected to, e.g., return a whole list of permissions errors: that wouldn't mean the *request itself* was denied -- just that the specific operations all happened to be disallowed for some specific reasons.
