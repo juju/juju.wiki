@@ -6,7 +6,7 @@
 A facade is a collection of API methods organised for a specific purpose. It's a pretty fundamental concept: our versioning is at facade granularity, and a facade's most fundamental responsibility is to validate incoming API calls and *ensure that they're sensible* before taking action.
 
 
-### How is a Facade used by other code?
+### How is a Facade instantiated?
 
 When an api request is received, the apiserver chooses a facade constructor, based on the request's rootName and version; then constructs the facade and calls the method corresponding to the request's methodName. (Many details elided.) Note that the facade is created for the use of, and persists only for the lifetime of, a single request.
 
