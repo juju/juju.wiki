@@ -1,1 +1,0 @@
-[Migrated to Discourse](https://discourse.jujucharms.com/t/bootstrap-process/2726)
